@@ -12,6 +12,7 @@ data/samples/
 data/raw/
 data/tiffs/
 data/spike_results/*_annotated.jpg
+data/annotations/raw_crops/
 *.tiff
 *.tif
 *.tar.gz

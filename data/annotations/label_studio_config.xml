@@ -1,0 +1,11 @@
+<View>
+  <Header value="Hazard-Scan: Protocolo de Etiquetado Sanborn (1880-1922)"/>
+  <Text name="instructions" value="Instrucciones: Presione [1] para 'tanque_circular' o [2] para 'rotulo_tanque'. Ajuste el bounding box a los bordes exteriores."/>
+  
+  <Image name="image" value="$image" zoom="true" zoomControl="true" rotateControl="true"/>
+  
+  <RectangleLabels name="label" toName="image">
+    <Label value="tanque_circular" background="#00E5FF" hotkey="1"/>
+    <Label value="rotulo_tanque" background="#FF1744" hotkey="2"/>
+  </RectangleLabels>
+</View>

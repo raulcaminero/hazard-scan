@@ -1,0 +1,2146 @@
+{
+  "total_crops": 178,
+  "tile_dimensions": {
+    "width": 640,
+    "height": 640
+  },
+  "source_directory": "data\\samples\\williamsport_1891",
+  "tiles": [
+    {
+      "tile_id": "1891-019_t0006",
+      "filename": "1891-019_t0006.jpg",
+      "parent_sheet": "1891-019",
+      "bbox_in_sheet": [
+        0,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 1230.34
+    },
+    {
+      "tile_id": "1891-010_t0005",
+      "filename": "1891-010_t0005.jpg",
+      "parent_sheet": "1891-010",
+      "bbox_in_sheet": [
+        920,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 1229.61
+    },
+    {
+      "tile_id": "1891-015_t0004",
+      "filename": "1891-015_t0004.jpg",
+      "parent_sheet": "1891-015",
+      "bbox_in_sheet": [
+        460,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 1191.14
+    },
+    {
+      "tile_id": "1891-019_t0003",
+      "filename": "1891-019_t0003.jpg",
+      "parent_sheet": "1891-019",
+      "bbox_in_sheet": [
+        0,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 1186.86
+    },
+    {
+      "tile_id": "1891-015_t0005",
+      "filename": "1891-015_t0005.jpg",
+      "parent_sheet": "1891-015",
+      "bbox_in_sheet": [
+        920,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 1179.19
+    },
+    {
+      "tile_id": "1891-021_t0005",
+      "filename": "1891-021_t0005.jpg",
+      "parent_sheet": "1891-021",
+      "bbox_in_sheet": [
+        920,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 1156.0
+    },
+    {
+      "tile_id": "1891-010_t0002",
+      "filename": "1891-010_t0002.jpg",
+      "parent_sheet": "1891-010",
+      "bbox_in_sheet": [
+        920,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 1154.47
+    },
+    {
+      "tile_id": "1891-010_t0001",
+      "filename": "1891-010_t0001.jpg",
+      "parent_sheet": "1891-010",
+      "bbox_in_sheet": [
+        460,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 1150.14
+    },
+    {
+      "tile_id": "1891-005_t0007",
+      "filename": "1891-005_t0007.jpg",
+      "parent_sheet": "1891-005",
+      "bbox_in_sheet": [
+        460,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 1135.97
+    },
+    {
+      "tile_id": "1891-010_t0000",
+      "filename": "1891-010_t0000.jpg",
+      "parent_sheet": "1891-010",
+      "bbox_in_sheet": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 1135.66
+    },
+    {
+      "tile_id": "1891-005_t0004",
+      "filename": "1891-005_t0004.jpg",
+      "parent_sheet": "1891-005",
+      "bbox_in_sheet": [
+        460,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 1123.81
+    },
+    {
+      "tile_id": "1891-004_t0008",
+      "filename": "1891-004_t0008.jpg",
+      "parent_sheet": "1891-004",
+      "bbox_in_sheet": [
+        920,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 1116.6
+    },
+    {
+      "tile_id": "1891-021_t0004",
+      "filename": "1891-021_t0004.jpg",
+      "parent_sheet": "1891-021",
+      "bbox_in_sheet": [
+        460,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 1108.3
+    },
+    {
+      "tile_id": "1891-013_t0003",
+      "filename": "1891-013_t0003.jpg",
+      "parent_sheet": "1891-013",
+      "bbox_in_sheet": [
+        0,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 1105.52
+    },
+    {
+      "tile_id": "1891-021_t0007",
+      "filename": "1891-021_t0007.jpg",
+      "parent_sheet": "1891-021",
+      "bbox_in_sheet": [
+        460,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 1104.67
+    },
+    {
+      "tile_id": "1891-003_t0008",
+      "filename": "1891-003_t0008.jpg",
+      "parent_sheet": "1891-003",
+      "bbox_in_sheet": [
+        920,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 1103.4
+    },
+    {
+      "tile_id": "1891-017_t0004",
+      "filename": "1891-017_t0004.jpg",
+      "parent_sheet": "1891-017",
+      "bbox_in_sheet": [
+        460,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 1102.07
+    },
+    {
+      "tile_id": "1891-019_t0000",
+      "filename": "1891-019_t0000.jpg",
+      "parent_sheet": "1891-019",
+      "bbox_in_sheet": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 1093.42
+    },
+    {
+      "tile_id": "1891-021_t0008",
+      "filename": "1891-021_t0008.jpg",
+      "parent_sheet": "1891-021",
+      "bbox_in_sheet": [
+        920,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 1090.65
+    },
+    {
+      "tile_id": "1891-021_t0006",
+      "filename": "1891-021_t0006.jpg",
+      "parent_sheet": "1891-021",
+      "bbox_in_sheet": [
+        0,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 1083.27
+    },
+    {
+      "tile_id": "1891-005_t0005",
+      "filename": "1891-005_t0005.jpg",
+      "parent_sheet": "1891-005",
+      "bbox_in_sheet": [
+        920,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 1083.07
+    },
+    {
+      "tile_id": "1891-021_t0003",
+      "filename": "1891-021_t0003.jpg",
+      "parent_sheet": "1891-021",
+      "bbox_in_sheet": [
+        0,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 1082.22
+    },
+    {
+      "tile_id": "1891-019_t0004",
+      "filename": "1891-019_t0004.jpg",
+      "parent_sheet": "1891-019",
+      "bbox_in_sheet": [
+        460,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 1081.96
+    },
+    {
+      "tile_id": "1891-005_t0008",
+      "filename": "1891-005_t0008.jpg",
+      "parent_sheet": "1891-005",
+      "bbox_in_sheet": [
+        920,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 1077.21
+    },
+    {
+      "tile_id": "1891-017_t0007",
+      "filename": "1891-017_t0007.jpg",
+      "parent_sheet": "1891-017",
+      "bbox_in_sheet": [
+        460,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 1075.19
+    },
+    {
+      "tile_id": "1891-005_t0006",
+      "filename": "1891-005_t0006.jpg",
+      "parent_sheet": "1891-005",
+      "bbox_in_sheet": [
+        0,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 1053.29
+    },
+    {
+      "tile_id": "1891-014_t0004",
+      "filename": "1891-014_t0004.jpg",
+      "parent_sheet": "1891-014",
+      "bbox_in_sheet": [
+        460,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 1046.44
+    },
+    {
+      "tile_id": "1891-019_t0007",
+      "filename": "1891-019_t0007.jpg",
+      "parent_sheet": "1891-019",
+      "bbox_in_sheet": [
+        460,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 1036.37
+    },
+    {
+      "tile_id": "1891-004_t0007",
+      "filename": "1891-004_t0007.jpg",
+      "parent_sheet": "1891-004",
+      "bbox_in_sheet": [
+        460,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 1036.08
+    },
+    {
+      "tile_id": "1891-013_t0000",
+      "filename": "1891-013_t0000.jpg",
+      "parent_sheet": "1891-013",
+      "bbox_in_sheet": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 1034.17
+    },
+    {
+      "tile_id": "1891-016_t0004",
+      "filename": "1891-016_t0004.jpg",
+      "parent_sheet": "1891-016",
+      "bbox_in_sheet": [
+        460,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 1033.24
+    },
+    {
+      "tile_id": "1891-008_t0005",
+      "filename": "1891-008_t0005.jpg",
+      "parent_sheet": "1891-008",
+      "bbox_in_sheet": [
+        920,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 1028.82
+    },
+    {
+      "tile_id": "1891-021_t0002",
+      "filename": "1891-021_t0002.jpg",
+      "parent_sheet": "1891-021",
+      "bbox_in_sheet": [
+        920,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 1013.92
+    },
+    {
+      "tile_id": "1891-017_t0001",
+      "filename": "1891-017_t0001.jpg",
+      "parent_sheet": "1891-017",
+      "bbox_in_sheet": [
+        460,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 1011.34
+    },
+    {
+      "tile_id": "1891-008_t0002",
+      "filename": "1891-008_t0002.jpg",
+      "parent_sheet": "1891-008",
+      "bbox_in_sheet": [
+        920,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 1010.03
+    },
+    {
+      "tile_id": "1891-015_t0003",
+      "filename": "1891-015_t0003.jpg",
+      "parent_sheet": "1891-015",
+      "bbox_in_sheet": [
+        0,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 1000.69
+    },
+    {
+      "tile_id": "1891-013_t0001",
+      "filename": "1891-013_t0001.jpg",
+      "parent_sheet": "1891-013",
+      "bbox_in_sheet": [
+        460,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 995.78
+    },
+    {
+      "tile_id": "1891-003_t0007",
+      "filename": "1891-003_t0007.jpg",
+      "parent_sheet": "1891-003",
+      "bbox_in_sheet": [
+        460,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 989.93
+    },
+    {
+      "tile_id": "1891-013_t0006",
+      "filename": "1891-013_t0006.jpg",
+      "parent_sheet": "1891-013",
+      "bbox_in_sheet": [
+        0,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 983.58
+    },
+    {
+      "tile_id": "1891-020_t0002",
+      "filename": "1891-020_t0002.jpg",
+      "parent_sheet": "1891-020",
+      "bbox_in_sheet": [
+        920,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 982.03
+    },
+    {
+      "tile_id": "1891-003_t0006",
+      "filename": "1891-003_t0006.jpg",
+      "parent_sheet": "1891-003",
+      "bbox_in_sheet": [
+        0,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 981.91
+    },
+    {
+      "tile_id": "1891-013_t0004",
+      "filename": "1891-013_t0004.jpg",
+      "parent_sheet": "1891-013",
+      "bbox_in_sheet": [
+        460,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 981.5
+    },
+    {
+      "tile_id": "1891-010_t0008",
+      "filename": "1891-010_t0008.jpg",
+      "parent_sheet": "1891-010",
+      "bbox_in_sheet": [
+        920,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 981.14
+    },
+    {
+      "tile_id": "1891-008_t0001",
+      "filename": "1891-008_t0001.jpg",
+      "parent_sheet": "1891-008",
+      "bbox_in_sheet": [
+        460,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 961.25
+    },
+    {
+      "tile_id": "1891-013_t0005",
+      "filename": "1891-013_t0005.jpg",
+      "parent_sheet": "1891-013",
+      "bbox_in_sheet": [
+        920,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 959.53
+    },
+    {
+      "tile_id": "1891-015_t0007",
+      "filename": "1891-015_t0007.jpg",
+      "parent_sheet": "1891-015",
+      "bbox_in_sheet": [
+        460,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 955.89
+    },
+    {
+      "tile_id": "1891-015_t0001",
+      "filename": "1891-015_t0001.jpg",
+      "parent_sheet": "1891-015",
+      "bbox_in_sheet": [
+        460,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 952.69
+    },
+    {
+      "tile_id": "1891-009_t0005",
+      "filename": "1891-009_t0005.jpg",
+      "parent_sheet": "1891-009",
+      "bbox_in_sheet": [
+        920,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 949.69
+    },
+    {
+      "tile_id": "1891-009_t0001",
+      "filename": "1891-009_t0001.jpg",
+      "parent_sheet": "1891-009",
+      "bbox_in_sheet": [
+        460,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 945.3
+    },
+    {
+      "tile_id": "1891-008_t0004",
+      "filename": "1891-008_t0004.jpg",
+      "parent_sheet": "1891-008",
+      "bbox_in_sheet": [
+        460,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 944.75
+    },
+    {
+      "tile_id": "1891-009_t0004",
+      "filename": "1891-009_t0004.jpg",
+      "parent_sheet": "1891-009",
+      "bbox_in_sheet": [
+        460,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 938.2
+    },
+    {
+      "tile_id": "1891-012_t0006",
+      "filename": "1891-012_t0006.jpg",
+      "parent_sheet": "1891-012",
+      "bbox_in_sheet": [
+        0,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 936.37
+    },
+    {
+      "tile_id": "1891-004_t0005",
+      "filename": "1891-004_t0005.jpg",
+      "parent_sheet": "1891-004",
+      "bbox_in_sheet": [
+        920,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 928.39
+    },
+    {
+      "tile_id": "1891-009_t0007",
+      "filename": "1891-009_t0007.jpg",
+      "parent_sheet": "1891-009",
+      "bbox_in_sheet": [
+        460,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 923.91
+    },
+    {
+      "tile_id": "1891-005_t0003",
+      "filename": "1891-005_t0003.jpg",
+      "parent_sheet": "1891-005",
+      "bbox_in_sheet": [
+        0,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 921.83
+    },
+    {
+      "tile_id": "1891-002_t0004",
+      "filename": "1891-002_t0004.jpg",
+      "parent_sheet": "1891-002",
+      "bbox_in_sheet": [
+        460,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 921.44
+    },
+    {
+      "tile_id": "1891-016_t0003",
+      "filename": "1891-016_t0003.jpg",
+      "parent_sheet": "1891-016",
+      "bbox_in_sheet": [
+        0,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 919.42
+    },
+    {
+      "tile_id": "1891-012_t0000",
+      "filename": "1891-012_t0000.jpg",
+      "parent_sheet": "1891-012",
+      "bbox_in_sheet": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 919.14
+    },
+    {
+      "tile_id": "1891-009_t0008",
+      "filename": "1891-009_t0008.jpg",
+      "parent_sheet": "1891-009",
+      "bbox_in_sheet": [
+        920,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 916.33
+    },
+    {
+      "tile_id": "1891-020_t0006",
+      "filename": "1891-020_t0006.jpg",
+      "parent_sheet": "1891-020",
+      "bbox_in_sheet": [
+        0,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 916.2
+    },
+    {
+      "tile_id": "1891-005_t0001",
+      "filename": "1891-005_t0001.jpg",
+      "parent_sheet": "1891-005",
+      "bbox_in_sheet": [
+        460,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 909.94
+    },
+    {
+      "tile_id": "1891-012_t0007",
+      "filename": "1891-012_t0007.jpg",
+      "parent_sheet": "1891-012",
+      "bbox_in_sheet": [
+        460,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 907.99
+    },
+    {
+      "tile_id": "1891-004_t0004",
+      "filename": "1891-004_t0004.jpg",
+      "parent_sheet": "1891-004",
+      "bbox_in_sheet": [
+        460,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 907.84
+    },
+    {
+      "tile_id": "1891-021_t0000",
+      "filename": "1891-021_t0000.jpg",
+      "parent_sheet": "1891-021",
+      "bbox_in_sheet": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 906.33
+    },
+    {
+      "tile_id": "1891-004_t0001",
+      "filename": "1891-004_t0001.jpg",
+      "parent_sheet": "1891-004",
+      "bbox_in_sheet": [
+        460,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 905.24
+    },
+    {
+      "tile_id": "1891-008_t0000",
+      "filename": "1891-008_t0000.jpg",
+      "parent_sheet": "1891-008",
+      "bbox_in_sheet": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 905.05
+    },
+    {
+      "tile_id": "1891-013_t0007",
+      "filename": "1891-013_t0007.jpg",
+      "parent_sheet": "1891-013",
+      "bbox_in_sheet": [
+        460,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 902.37
+    },
+    {
+      "tile_id": "1891-012_t0008",
+      "filename": "1891-012_t0008.jpg",
+      "parent_sheet": "1891-012",
+      "bbox_in_sheet": [
+        920,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 898.84
+    },
+    {
+      "tile_id": "1891-010_t0004",
+      "filename": "1891-010_t0004.jpg",
+      "parent_sheet": "1891-010",
+      "bbox_in_sheet": [
+        460,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 897.75
+    },
+    {
+      "tile_id": "1891-009_t0002",
+      "filename": "1891-009_t0002.jpg",
+      "parent_sheet": "1891-009",
+      "bbox_in_sheet": [
+        920,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 891.56
+    },
+    {
+      "tile_id": "1891-016_t0005",
+      "filename": "1891-016_t0005.jpg",
+      "parent_sheet": "1891-016",
+      "bbox_in_sheet": [
+        920,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 891.24
+    },
+    {
+      "tile_id": "1891-011_t0002",
+      "filename": "1891-011_t0002.jpg",
+      "parent_sheet": "1891-011",
+      "bbox_in_sheet": [
+        920,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 890.64
+    },
+    {
+      "tile_id": "1891-016_t0007",
+      "filename": "1891-016_t0007.jpg",
+      "parent_sheet": "1891-016",
+      "bbox_in_sheet": [
+        460,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 889.42
+    },
+    {
+      "tile_id": "1891-012_t0002",
+      "filename": "1891-012_t0002.jpg",
+      "parent_sheet": "1891-012",
+      "bbox_in_sheet": [
+        920,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 884.49
+    },
+    {
+      "tile_id": "1891-007_t0004",
+      "filename": "1891-007_t0004.jpg",
+      "parent_sheet": "1891-007",
+      "bbox_in_sheet": [
+        460,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 882.58
+    },
+    {
+      "tile_id": "1891-021_t0001",
+      "filename": "1891-021_t0001.jpg",
+      "parent_sheet": "1891-021",
+      "bbox_in_sheet": [
+        460,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 881.73
+    },
+    {
+      "tile_id": "1891-020_t0005",
+      "filename": "1891-020_t0005.jpg",
+      "parent_sheet": "1891-020",
+      "bbox_in_sheet": [
+        920,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 880.88
+    },
+    {
+      "tile_id": "1891-011_t0004",
+      "filename": "1891-011_t0004.jpg",
+      "parent_sheet": "1891-011",
+      "bbox_in_sheet": [
+        460,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 879.93
+    },
+    {
+      "tile_id": "1891-014_t0007",
+      "filename": "1891-014_t0007.jpg",
+      "parent_sheet": "1891-014",
+      "bbox_in_sheet": [
+        460,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 877.22
+    },
+    {
+      "tile_id": "1891-007_t0006",
+      "filename": "1891-007_t0006.jpg",
+      "parent_sheet": "1891-007",
+      "bbox_in_sheet": [
+        0,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 871.31
+    },
+    {
+      "tile_id": "1891-002_t0003",
+      "filename": "1891-002_t0003.jpg",
+      "parent_sheet": "1891-002",
+      "bbox_in_sheet": [
+        0,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 866.29
+    },
+    {
+      "tile_id": "1891-006_t0001",
+      "filename": "1891-006_t0001.jpg",
+      "parent_sheet": "1891-006",
+      "bbox_in_sheet": [
+        460,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 864.26
+    },
+    {
+      "tile_id": "1891-013_t0002",
+      "filename": "1891-013_t0002.jpg",
+      "parent_sheet": "1891-013",
+      "bbox_in_sheet": [
+        920,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 862.23
+    },
+    {
+      "tile_id": "1891-012_t0001",
+      "filename": "1891-012_t0001.jpg",
+      "parent_sheet": "1891-012",
+      "bbox_in_sheet": [
+        460,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 859.23
+    },
+    {
+      "tile_id": "1891-011_t0001",
+      "filename": "1891-011_t0001.jpg",
+      "parent_sheet": "1891-011",
+      "bbox_in_sheet": [
+        460,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 859.2
+    },
+    {
+      "tile_id": "1891-005_t0002",
+      "filename": "1891-005_t0002.jpg",
+      "parent_sheet": "1891-005",
+      "bbox_in_sheet": [
+        920,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 858.04
+    },
+    {
+      "tile_id": "1891-020_t0004",
+      "filename": "1891-020_t0004.jpg",
+      "parent_sheet": "1891-020",
+      "bbox_in_sheet": [
+        460,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 854.94
+    },
+    {
+      "tile_id": "1891-013_t0008",
+      "filename": "1891-013_t0008.jpg",
+      "parent_sheet": "1891-013",
+      "bbox_in_sheet": [
+        920,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 854.23
+    },
+    {
+      "tile_id": "1891-019_t0001",
+      "filename": "1891-019_t0001.jpg",
+      "parent_sheet": "1891-019",
+      "bbox_in_sheet": [
+        460,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 851.99
+    },
+    {
+      "tile_id": "1891-020_t0001",
+      "filename": "1891-020_t0001.jpg",
+      "parent_sheet": "1891-020",
+      "bbox_in_sheet": [
+        460,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 851.72
+    },
+    {
+      "tile_id": "1891-020_t0003",
+      "filename": "1891-020_t0003.jpg",
+      "parent_sheet": "1891-020",
+      "bbox_in_sheet": [
+        0,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 851.59
+    },
+    {
+      "tile_id": "1891-020_t0000",
+      "filename": "1891-020_t0000.jpg",
+      "parent_sheet": "1891-020",
+      "bbox_in_sheet": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 845.72
+    },
+    {
+      "tile_id": "1891-011_t0005",
+      "filename": "1891-011_t0005.jpg",
+      "parent_sheet": "1891-011",
+      "bbox_in_sheet": [
+        920,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 842.93
+    },
+    {
+      "tile_id": "1891-006_t0002",
+      "filename": "1891-006_t0002.jpg",
+      "parent_sheet": "1891-006",
+      "bbox_in_sheet": [
+        920,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 835.01
+    },
+    {
+      "tile_id": "1891-007_t0003",
+      "filename": "1891-007_t0003.jpg",
+      "parent_sheet": "1891-007",
+      "bbox_in_sheet": [
+        0,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 834.7
+    },
+    {
+      "tile_id": "1891-006_t0003",
+      "filename": "1891-006_t0003.jpg",
+      "parent_sheet": "1891-006",
+      "bbox_in_sheet": [
+        0,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 832.94
+    },
+    {
+      "tile_id": "1891-002_t0000",
+      "filename": "1891-002_t0000.jpg",
+      "parent_sheet": "1891-002",
+      "bbox_in_sheet": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 827.27
+    },
+    {
+      "tile_id": "1891-020_t0008",
+      "filename": "1891-020_t0008.jpg",
+      "parent_sheet": "1891-020",
+      "bbox_in_sheet": [
+        920,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 827.2
+    },
+    {
+      "tile_id": "1891-003_t0000",
+      "filename": "1891-003_t0000.jpg",
+      "parent_sheet": "1891-003",
+      "bbox_in_sheet": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 826.84
+    },
+    {
+      "tile_id": "1891-009_t0003",
+      "filename": "1891-009_t0003.jpg",
+      "parent_sheet": "1891-009",
+      "bbox_in_sheet": [
+        0,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 822.58
+    },
+    {
+      "tile_id": "1891-014_t0001",
+      "filename": "1891-014_t0001.jpg",
+      "parent_sheet": "1891-014",
+      "bbox_in_sheet": [
+        460,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 821.38
+    },
+    {
+      "tile_id": "1891-005_t0000",
+      "filename": "1891-005_t0000.jpg",
+      "parent_sheet": "1891-005",
+      "bbox_in_sheet": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 817.47
+    },
+    {
+      "tile_id": "1891-015_t0002",
+      "filename": "1891-015_t0002.jpg",
+      "parent_sheet": "1891-015",
+      "bbox_in_sheet": [
+        920,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 815.92
+    },
+    {
+      "tile_id": "1891-003_t0001",
+      "filename": "1891-003_t0001.jpg",
+      "parent_sheet": "1891-003",
+      "bbox_in_sheet": [
+        460,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 805.87
+    },
+    {
+      "tile_id": "1891-011_t0007",
+      "filename": "1891-011_t0007.jpg",
+      "parent_sheet": "1891-011",
+      "bbox_in_sheet": [
+        920,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 801.48
+    },
+    {
+      "tile_id": "1891-012_t0003",
+      "filename": "1891-012_t0003.jpg",
+      "parent_sheet": "1891-012",
+      "bbox_in_sheet": [
+        0,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 800.51
+    },
+    {
+      "tile_id": "1891-015_t0008",
+      "filename": "1891-015_t0008.jpg",
+      "parent_sheet": "1891-015",
+      "bbox_in_sheet": [
+        920,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 798.49
+    },
+    {
+      "tile_id": "1891-003_t0002",
+      "filename": "1891-003_t0002.jpg",
+      "parent_sheet": "1891-003",
+      "bbox_in_sheet": [
+        920,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 785.85
+    },
+    {
+      "tile_id": "1891-002_t0001",
+      "filename": "1891-002_t0001.jpg",
+      "parent_sheet": "1891-002",
+      "bbox_in_sheet": [
+        460,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 784.2
+    },
+    {
+      "tile_id": "1891-006_t0006",
+      "filename": "1891-006_t0006.jpg",
+      "parent_sheet": "1891-006",
+      "bbox_in_sheet": [
+        0,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 782.7
+    },
+    {
+      "tile_id": "1891-020_t0007",
+      "filename": "1891-020_t0007.jpg",
+      "parent_sheet": "1891-020",
+      "bbox_in_sheet": [
+        460,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 770.37
+    },
+    {
+      "tile_id": "1891-003_t0005",
+      "filename": "1891-003_t0005.jpg",
+      "parent_sheet": "1891-003",
+      "bbox_in_sheet": [
+        920,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 769.86
+    },
+    {
+      "tile_id": "1891-004_t0006",
+      "filename": "1891-004_t0006.jpg",
+      "parent_sheet": "1891-004",
+      "bbox_in_sheet": [
+        0,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 766.75
+    },
+    {
+      "tile_id": "1891-016_t0006",
+      "filename": "1891-016_t0006.jpg",
+      "parent_sheet": "1891-016",
+      "bbox_in_sheet": [
+        0,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 763.14
+    },
+    {
+      "tile_id": "1891-017_t0008",
+      "filename": "1891-017_t0008.jpg",
+      "parent_sheet": "1891-017",
+      "bbox_in_sheet": [
+        920,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 762.83
+    },
+    {
+      "tile_id": "1891-014_t0005",
+      "filename": "1891-014_t0005.jpg",
+      "parent_sheet": "1891-014",
+      "bbox_in_sheet": [
+        920,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 752.73
+    },
+    {
+      "tile_id": "1891-018_t0007",
+      "filename": "1891-018_t0007.jpg",
+      "parent_sheet": "1891-018",
+      "bbox_in_sheet": [
+        460,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 748.79
+    },
+    {
+      "tile_id": "1891-009_t0006",
+      "filename": "1891-009_t0006.jpg",
+      "parent_sheet": "1891-009",
+      "bbox_in_sheet": [
+        0,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 747.32
+    },
+    {
+      "tile_id": "1891-008_t0003",
+      "filename": "1891-008_t0003.jpg",
+      "parent_sheet": "1891-008",
+      "bbox_in_sheet": [
+        0,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 747.07
+    },
+    {
+      "tile_id": "1891-002_t0002",
+      "filename": "1891-002_t0002.jpg",
+      "parent_sheet": "1891-002",
+      "bbox_in_sheet": [
+        920,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 745.34
+    },
+    {
+      "tile_id": "1891-008_t0007",
+      "filename": "1891-008_t0007.jpg",
+      "parent_sheet": "1891-008",
+      "bbox_in_sheet": [
+        460,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 733.35
+    },
+    {
+      "tile_id": "1891-008_t0008",
+      "filename": "1891-008_t0008.jpg",
+      "parent_sheet": "1891-008",
+      "bbox_in_sheet": [
+        920,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 718.03
+    },
+    {
+      "tile_id": "1891-017_t0000",
+      "filename": "1891-017_t0000.jpg",
+      "parent_sheet": "1891-017",
+      "bbox_in_sheet": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 710.25
+    },
+    {
+      "tile_id": "1891-002_t0007",
+      "filename": "1891-002_t0007.jpg",
+      "parent_sheet": "1891-002",
+      "bbox_in_sheet": [
+        460,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 709.62
+    },
+    {
+      "tile_id": "1891-016_t0001",
+      "filename": "1891-016_t0001.jpg",
+      "parent_sheet": "1891-016",
+      "bbox_in_sheet": [
+        460,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 699.79
+    },
+    {
+      "tile_id": "1891-004_t0000",
+      "filename": "1891-004_t0000.jpg",
+      "parent_sheet": "1891-004",
+      "bbox_in_sheet": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 691.44
+    },
+    {
+      "tile_id": "1891-018_t0004",
+      "filename": "1891-018_t0004.jpg",
+      "parent_sheet": "1891-018",
+      "bbox_in_sheet": [
+        460,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 686.04
+    },
+    {
+      "tile_id": "1891-002_t0008",
+      "filename": "1891-002_t0008.jpg",
+      "parent_sheet": "1891-002",
+      "bbox_in_sheet": [
+        920,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 683.81
+    },
+    {
+      "tile_id": "1891-007_t0005",
+      "filename": "1891-007_t0005.jpg",
+      "parent_sheet": "1891-007",
+      "bbox_in_sheet": [
+        920,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 683.66
+    },
+    {
+      "tile_id": "1891-012_t0005",
+      "filename": "1891-012_t0005.jpg",
+      "parent_sheet": "1891-012",
+      "bbox_in_sheet": [
+        920,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 665.95
+    },
+    {
+      "tile_id": "1891-018_t0008",
+      "filename": "1891-018_t0008.jpg",
+      "parent_sheet": "1891-018",
+      "bbox_in_sheet": [
+        920,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 665.19
+    },
+    {
+      "tile_id": "1891-014_t0002",
+      "filename": "1891-014_t0002.jpg",
+      "parent_sheet": "1891-014",
+      "bbox_in_sheet": [
+        920,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 662.74
+    },
+    {
+      "tile_id": "1891-016_t0002",
+      "filename": "1891-016_t0002.jpg",
+      "parent_sheet": "1891-016",
+      "bbox_in_sheet": [
+        920,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 657.12
+    },
+    {
+      "tile_id": "1891-017_t0005",
+      "filename": "1891-017_t0005.jpg",
+      "parent_sheet": "1891-017",
+      "bbox_in_sheet": [
+        920,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 645.63
+    },
+    {
+      "tile_id": "1891-018_t0005",
+      "filename": "1891-018_t0005.jpg",
+      "parent_sheet": "1891-018",
+      "bbox_in_sheet": [
+        920,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 643.05
+    },
+    {
+      "tile_id": "1891-006_t0005",
+      "filename": "1891-006_t0005.jpg",
+      "parent_sheet": "1891-006",
+      "bbox_in_sheet": [
+        920,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 624.67
+    },
+    {
+      "tile_id": "1891-010_t0006",
+      "filename": "1891-010_t0006.jpg",
+      "parent_sheet": "1891-010",
+      "bbox_in_sheet": [
+        0,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 623.41
+    },
+    {
+      "tile_id": "1891-002_t0006",
+      "filename": "1891-002_t0006.jpg",
+      "parent_sheet": "1891-002",
+      "bbox_in_sheet": [
+        0,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 609.78
+    },
+    {
+      "tile_id": "1891-002_t0005",
+      "filename": "1891-002_t0005.jpg",
+      "parent_sheet": "1891-002",
+      "bbox_in_sheet": [
+        920,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 598.66
+    },
+    {
+      "tile_id": "1891-016_t0000",
+      "filename": "1891-016_t0000.jpg",
+      "parent_sheet": "1891-016",
+      "bbox_in_sheet": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 592.71
+    },
+    {
+      "tile_id": "1891-007_t0001",
+      "filename": "1891-007_t0001.jpg",
+      "parent_sheet": "1891-007",
+      "bbox_in_sheet": [
+        460,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 583.77
+    },
+    {
+      "tile_id": "1891-006_t0008",
+      "filename": "1891-006_t0008.jpg",
+      "parent_sheet": "1891-006",
+      "bbox_in_sheet": [
+        920,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 581.61
+    },
+    {
+      "tile_id": "1891-006_t0007",
+      "filename": "1891-006_t0007.jpg",
+      "parent_sheet": "1891-006",
+      "bbox_in_sheet": [
+        460,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 568.8
+    },
+    {
+      "tile_id": "1891-006_t0004",
+      "filename": "1891-006_t0004.jpg",
+      "parent_sheet": "1891-006",
+      "bbox_in_sheet": [
+        460,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 568.24
+    },
+    {
+      "tile_id": "1891-015_t0006",
+      "filename": "1891-015_t0006.jpg",
+      "parent_sheet": "1891-015",
+      "bbox_in_sheet": [
+        0,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 555.96
+    },
+    {
+      "tile_id": "1891-008_t0006",
+      "filename": "1891-008_t0006.jpg",
+      "parent_sheet": "1891-008",
+      "bbox_in_sheet": [
+        0,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 510.79
+    },
+    {
+      "tile_id": "1891-018_t0003",
+      "filename": "1891-018_t0003.jpg",
+      "parent_sheet": "1891-018",
+      "bbox_in_sheet": [
+        0,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 508.71
+    },
+    {
+      "tile_id": "1891-007_t0002",
+      "filename": "1891-007_t0002.jpg",
+      "parent_sheet": "1891-007",
+      "bbox_in_sheet": [
+        920,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 507.98
+    },
+    {
+      "tile_id": "1891-016_t0008",
+      "filename": "1891-016_t0008.jpg",
+      "parent_sheet": "1891-016",
+      "bbox_in_sheet": [
+        920,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 482.47
+    },
+    {
+      "tile_id": "1891-010_t0003",
+      "filename": "1891-010_t0003.jpg",
+      "parent_sheet": "1891-010",
+      "bbox_in_sheet": [
+        0,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 474.02
+    },
+    {
+      "tile_id": "1891-012_t0004",
+      "filename": "1891-012_t0004.jpg",
+      "parent_sheet": "1891-012",
+      "bbox_in_sheet": [
+        460,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 457.09
+    },
+    {
+      "tile_id": "1891-006_t0000",
+      "filename": "1891-006_t0000.jpg",
+      "parent_sheet": "1891-006",
+      "bbox_in_sheet": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 437.61
+    },
+    {
+      "tile_id": "1891-014_t0003",
+      "filename": "1891-014_t0003.jpg",
+      "parent_sheet": "1891-014",
+      "bbox_in_sheet": [
+        0,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 429.02
+    },
+    {
+      "tile_id": "1891-018_t0006",
+      "filename": "1891-018_t0006.jpg",
+      "parent_sheet": "1891-018",
+      "bbox_in_sheet": [
+        0,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 427.51
+    },
+    {
+      "tile_id": "1891-017_t0003",
+      "filename": "1891-017_t0003.jpg",
+      "parent_sheet": "1891-017",
+      "bbox_in_sheet": [
+        0,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 412.62
+    },
+    {
+      "tile_id": "1891-011_t0006",
+      "filename": "1891-011_t0006.jpg",
+      "parent_sheet": "1891-011",
+      "bbox_in_sheet": [
+        0,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 411.54
+    },
+    {
+      "tile_id": "1891-014_t0000",
+      "filename": "1891-014_t0000.jpg",
+      "parent_sheet": "1891-014",
+      "bbox_in_sheet": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 389.08
+    },
+    {
+      "tile_id": "1891-009_t0000",
+      "filename": "1891-009_t0000.jpg",
+      "parent_sheet": "1891-009",
+      "bbox_in_sheet": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 379.14
+    },
+    {
+      "tile_id": "1891-014_t0006",
+      "filename": "1891-014_t0006.jpg",
+      "parent_sheet": "1891-014",
+      "bbox_in_sheet": [
+        0,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 372.83
+    },
+    {
+      "tile_id": "1891-015_t0000",
+      "filename": "1891-015_t0000.jpg",
+      "parent_sheet": "1891-015",
+      "bbox_in_sheet": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 372.42
+    },
+    {
+      "tile_id": "1891-011_t0003",
+      "filename": "1891-011_t0003.jpg",
+      "parent_sheet": "1891-011",
+      "bbox_in_sheet": [
+        0,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 371.46
+    },
+    {
+      "tile_id": "1891-003_t0004",
+      "filename": "1891-003_t0004.jpg",
+      "parent_sheet": "1891-003",
+      "bbox_in_sheet": [
+        460,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 370.6
+    },
+    {
+      "tile_id": "1891-017_t0002",
+      "filename": "1891-017_t0002.jpg",
+      "parent_sheet": "1891-017",
+      "bbox_in_sheet": [
+        920,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 352.49
+    },
+    {
+      "tile_id": "1891-003_t0003",
+      "filename": "1891-003_t0003.jpg",
+      "parent_sheet": "1891-003",
+      "bbox_in_sheet": [
+        0,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 321.91
+    },
+    {
+      "tile_id": "1891-018_t0001",
+      "filename": "1891-018_t0001.jpg",
+      "parent_sheet": "1891-018",
+      "bbox_in_sheet": [
+        460,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 317.41
+    },
+    {
+      "tile_id": "1891-007_t0007",
+      "filename": "1891-007_t0007.jpg",
+      "parent_sheet": "1891-007",
+      "bbox_in_sheet": [
+        920,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 300.3
+    },
+    {
+      "tile_id": "1891-014_t0008",
+      "filename": "1891-014_t0008.jpg",
+      "parent_sheet": "1891-014",
+      "bbox_in_sheet": [
+        920,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 299.39
+    },
+    {
+      "tile_id": "1891-018_t0002",
+      "filename": "1891-018_t0002.jpg",
+      "parent_sheet": "1891-018",
+      "bbox_in_sheet": [
+        920,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 289.65
+    },
+    {
+      "tile_id": "1891-017_t0006",
+      "filename": "1891-017_t0006.jpg",
+      "parent_sheet": "1891-017",
+      "bbox_in_sheet": [
+        0,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 249.45
+    },
+    {
+      "tile_id": "1891-019_t0002",
+      "filename": "1891-019_t0002.jpg",
+      "parent_sheet": "1891-019",
+      "bbox_in_sheet": [
+        920,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 245.58
+    },
+    {
+      "tile_id": "1891-011_t0000",
+      "filename": "1891-011_t0000.jpg",
+      "parent_sheet": "1891-011",
+      "bbox_in_sheet": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 217.06
+    },
+    {
+      "tile_id": "1891-019_t0005",
+      "filename": "1891-019_t0005.jpg",
+      "parent_sheet": "1891-019",
+      "bbox_in_sheet": [
+        920,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 186.11
+    },
+    {
+      "tile_id": "1891-004_t0002",
+      "filename": "1891-004_t0002.jpg",
+      "parent_sheet": "1891-004",
+      "bbox_in_sheet": [
+        920,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 179.92
+    },
+    {
+      "tile_id": "1891-007_t0000",
+      "filename": "1891-007_t0000.jpg",
+      "parent_sheet": "1891-007",
+      "bbox_in_sheet": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 173.94
+    },
+    {
+      "tile_id": "1891-018_t0000",
+      "filename": "1891-018_t0000.jpg",
+      "parent_sheet": "1891-018",
+      "bbox_in_sheet": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "interest_score": 163.57
+    },
+    {
+      "tile_id": "1891-010_t0007",
+      "filename": "1891-010_t0007.jpg",
+      "parent_sheet": "1891-010",
+      "bbox_in_sheet": [
+        460,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 120.29
+    },
+    {
+      "tile_id": "1891-004_t0003",
+      "filename": "1891-004_t0003.jpg",
+      "parent_sheet": "1891-004",
+      "bbox_in_sheet": [
+        0,
+        460,
+        640,
+        640
+      ],
+      "interest_score": 111.37
+    },
+    {
+      "tile_id": "1891-019_t0008",
+      "filename": "1891-019_t0008.jpg",
+      "parent_sheet": "1891-019",
+      "bbox_in_sheet": [
+        920,
+        920,
+        640,
+        640
+      ],
+      "interest_score": 105.05
+    }
+  ]
+}
