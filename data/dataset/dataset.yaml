@@ -1,0 +1,9 @@
+# Hazard-Scan (Proyecto Sanborn) Dataset Configuration
+path: C:/Users/raulc/Documents/Repositories/sanborn/data/dataset
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: tanque_circular
+  1: rotulo_tanque
