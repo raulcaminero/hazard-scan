@@ -1,0 +1,7 @@
+{
+  "total_crops_processed": 209,
+  "total_tanks_prelabeled": 4889,
+  "total_hazard_labels_prelabeled": 26,
+  "crops_with_detections": 188,
+  "label_studio_json": "data\\annotations\\auto_labels\\label_studio_preannotations.json"
+}
