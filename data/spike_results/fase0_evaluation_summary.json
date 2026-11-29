@@ -1,0 +1,830 @@
+{
+  "timestamp": "2026-11-29T00:23:03.547246+00:00",
+  "city": "Williamsport, PA (1891 Sanborn Fire Insurance Maps)",
+  "total_sheets_evaluated": 20,
+  "total_hazard_labels_read": 14,
+  "total_circles_detected": 8623,
+  "keyword_breakdown": {
+    "CAP": 1,
+    "OIL": 5,
+    "BOILER": 3,
+    "WATER": 5,
+    "GAS": 1,
+    "STORAGE": 2
+  },
+  "avg_time_per_sheet_sec": 2.94,
+  "total_time_sec": 58.79,
+  "fase0_decision": "PASSED (SUPERADA)",
+  "sheets": [
+    {
+      "sheet_id": "1891-002",
+      "dimensions": {
+        "width": 1637,
+        "height": 1943
+      },
+      "elapsed_seconds": 2.97,
+      "total_texts_detected": 140,
+      "hazard_matches_count": 0,
+      "hazard_matches": [],
+      "circles_detected_count": 355,
+      "associated_hazards": []
+    },
+    {
+      "sheet_id": "1891-003",
+      "dimensions": {
+        "width": 1639,
+        "height": 1941
+      },
+      "elapsed_seconds": 3.24,
+      "total_texts_detected": 63,
+      "hazard_matches_count": 4,
+      "hazard_matches": [
+        {
+          "text": "Cap.about18.oo0.oooFt.ofLumberonhand",
+          "score": 0.894,
+          "box": [
+            [
+              1158,
+              953
+            ],
+            [
+              1557,
+              950
+            ],
+            [
+              1557,
+              973
+            ],
+            [
+              1158,
+              977
+            ]
+          ],
+          "keywords": [
+            "CAP"
+          ]
+        },
+        {
+          "text": "IOQHAND SRENROES.IFIREEXTINGUISHER FLOOR OFBOILERROOMIRON.SAWDUST",
+          "score": 0.868,
+          "box": [
+            [
+              1160,
+              990
+            ],
+            [
+              1601,
+              987
+            ],
+            [
+              1601,
+              1007
+            ],
+            [
+              1160,
+              1010
+            ]
+          ],
+          "keywords": [
+            "OIL",
+            "BOILER"
+          ]
+        },
+        {
+          "text": "CRRRIED TO BOILER ROOM BY CHRIN CONVEYOR HYDTSAS SHOWNCONNECTED",
+          "score": 0.894,
+          "box": [
+            [
+              1160,
+              1000
+            ],
+            [
+              1596,
+              998
+            ],
+            [
+              1596,
+              1017
+            ],
+            [
+              1160,
+              1019
+            ]
+          ],
+          "keywords": [
+            "OIL",
+            "BOILER"
+          ]
+        },
+        {
+          "text": "WITH CITY WATER WURRS.NO LUMBER PILEO NEARER THAN 2OO",
+          "score": 0.881,
+          "box": [
+            [
+              1235,
+              1010
+            ],
+            [
+              1604,
+              1008
+            ],
+            [
+              1604,
+              1025
+            ],
+            [
+              1235,
+              1027
+            ]
+          ],
+          "keywords": [
+            "WATER"
+          ]
+        }
+      ],
+      "circles_detected_count": 383,
+      "associated_hazards": [
+        {
+          "hazard_text": "Cap.about18.oo0.oooFt.ofLumberonhand",
+          "keywords": [
+            "CAP"
+          ],
+          "score": 0.894,
+          "position": [
+            1357,
+            963
+          ],
+          "near_circle": true,
+          "closest_circle_dist": 10.0
+        },
+        {
+          "hazard_text": "IOQHAND SRENROES.IFIREEXTINGUISHER FLOOR OFBOILERROOMIRON.SAWDUST",
+          "keywords": [
+            "OIL",
+            "BOILER"
+          ],
+          "score": 0.868,
+          "position": [
+            1380,
+            998
+          ],
+          "near_circle": true,
+          "closest_circle_dist": 32.2
+        },
+        {
+          "hazard_text": "CRRRIED TO BOILER ROOM BY CHRIN CONVEYOR HYDTSAS SHOWNCONNECTED",
+          "keywords": [
+            "OIL",
+            "BOILER"
+          ],
+          "score": 0.894,
+          "position": [
+            1378,
+            1008
+          ],
+          "near_circle": true,
+          "closest_circle_dist": 23.3
+        },
+        {
+          "hazard_text": "WITH CITY WATER WURRS.NO LUMBER PILEO NEARER THAN 2OO",
+          "keywords": [
+            "WATER"
+          ],
+          "score": 0.881,
+          "position": [
+            1419,
+            1017
+          ],
+          "near_circle": true,
+          "closest_circle_dist": 13.0
+        }
+      ]
+    },
+    {
+      "sheet_id": "1891-004",
+      "dimensions": {
+        "width": 1609,
+        "height": 1949
+      },
+      "elapsed_seconds": 3.31,
+      "total_texts_detected": 64,
+      "hazard_matches_count": 2,
+      "hazard_matches": [
+        {
+          "text": "NIGHT &DAY WATCHMAN.FUEL:COALGASLIGHT.",
+          "score": 0.887,
+          "box": [
+            [
+              158,
+              397
+            ],
+            [
+              470,
+              398
+            ],
+            [
+              470,
+              415
+            ],
+            [
+              158,
+              414
+            ]
+          ],
+          "keywords": [
+            "GAS"
+          ]
+        },
+        {
+          "text": "RUBBER HOSE.GO FIRE BUCKETS FLLED WITH WATER",
+          "score": 0.93,
+          "box": [
+            [
+              152,
+              423
+            ],
+            [
+              461,
+              423
+            ],
+            [
+              461,
+              439
+            ],
+            [
+              152,
+              439
+            ]
+          ],
+          "keywords": [
+            "WATER"
+          ]
+        }
+      ],
+      "circles_detected_count": 402,
+      "associated_hazards": [
+        {
+          "hazard_text": "NIGHT &DAY WATCHMAN.FUEL:COALGASLIGHT.",
+          "keywords": [
+            "GAS"
+          ],
+          "score": 0.887,
+          "position": [
+            314,
+            406
+          ],
+          "near_circle": true,
+          "closest_circle_dist": 43.9
+        },
+        {
+          "hazard_text": "RUBBER HOSE.GO FIRE BUCKETS FLLED WITH WATER",
+          "keywords": [
+            "WATER"
+          ],
+          "score": 0.93,
+          "position": [
+            306,
+            431
+          ],
+          "near_circle": true,
+          "closest_circle_dist": 48.8
+        }
+      ]
+    },
+    {
+      "sheet_id": "1891-005",
+      "dimensions": {
+        "width": 1615,
+        "height": 1945
+      },
+      "elapsed_seconds": 6.24,
+      "total_texts_detected": 178,
+      "hazard_matches_count": 5,
+      "hazard_matches": [
+        {
+          "text": "BOILERS.",
+          "score": 0.918,
+          "box": [
+            [
+              280,
+              160
+            ],
+            [
+              340,
+              153
+            ],
+            [
+              342,
+              170
+            ],
+            [
+              282,
+              177
+            ]
+          ],
+          "keywords": [
+            "OIL",
+            "BOILER"
+          ]
+        },
+        {
+          "text": "STORAGE39",
+          "score": 0.824,
+          "box": [
+            [
+              82,
+              184
+            ],
+            [
+              162,
+              176
+            ],
+            [
+              164,
+              196
+            ],
+            [
+              84,
+              204
+            ]
+          ],
+          "keywords": [
+            "STORAGE"
+          ]
+        },
+        {
+          "text": "STORAGE",
+          "score": 0.945,
+          "box": [
+            [
+              822,
+              244
+            ],
+            [
+              872,
+              247
+            ],
+            [
+              871,
+              261
+            ],
+            [
+              821,
+              258
+            ]
+          ],
+          "keywords": [
+            "STORAGE"
+          ]
+        },
+        {
+          "text": "96 PAILS FILLED WITH WATER DISTRIBUTED",
+          "score": 0.942,
+          "box": [
+            [
+              312,
+              657
+            ],
+            [
+              590,
+              650
+            ],
+            [
+              591,
+              667
+            ],
+            [
+              312,
+              674
+            ]
+          ],
+          "keywords": [
+            "WATER"
+          ]
+        },
+        {
+          "text": "SWATER",
+          "score": 0.977,
+          "box": [
+            [
+              1117,
+              738
+            ],
+            [
+              1171,
+              738
+            ],
+            [
+              1171,
+              748
+            ],
+            [
+              1117,
+              748
+            ]
+          ],
+          "keywords": [
+            "WATER"
+          ]
+        }
+      ],
+      "circles_detected_count": 609,
+      "associated_hazards": [
+        {
+          "hazard_text": "BOILERS.",
+          "keywords": [
+            "OIL",
+            "BOILER"
+          ],
+          "score": 0.918,
+          "position": [
+            311,
+            165
+          ],
+          "near_circle": true,
+          "closest_circle_dist": 50.2
+        },
+        {
+          "hazard_text": "STORAGE39",
+          "keywords": [
+            "STORAGE"
+          ],
+          "score": 0.824,
+          "position": [
+            123,
+            190
+          ],
+          "near_circle": true,
+          "closest_circle_dist": 25.0
+        },
+        {
+          "hazard_text": "STORAGE",
+          "keywords": [
+            "STORAGE"
+          ],
+          "score": 0.945,
+          "position": [
+            846,
+            252
+          ],
+          "near_circle": true,
+          "closest_circle_dist": 33.6
+        },
+        {
+          "hazard_text": "96 PAILS FILLED WITH WATER DISTRIBUTED",
+          "keywords": [
+            "WATER"
+          ],
+          "score": 0.942,
+          "position": [
+            451,
+            662
+          ],
+          "near_circle": true,
+          "closest_circle_dist": 20.2
+        },
+        {
+          "hazard_text": "SWATER",
+          "keywords": [
+            "WATER"
+          ],
+          "score": 0.977,
+          "position": [
+            1144,
+            743
+          ],
+          "near_circle": true,
+          "closest_circle_dist": 21.3
+        }
+      ]
+    },
+    {
+      "sheet_id": "1891-006",
+      "dimensions": {
+        "width": 1621,
+        "height": 1951
+      },
+      "elapsed_seconds": 2.14,
+      "total_texts_detected": 79,
+      "hazard_matches_count": 1,
+      "hazard_matches": [
+        {
+          "text": "Oil",
+          "score": 0.914,
+          "box": [
+            [
+              630,
+              457
+            ],
+            [
+              652,
+              457
+            ],
+            [
+              652,
+              472
+            ],
+            [
+              630,
+              472
+            ]
+          ],
+          "keywords": [
+            "OIL"
+          ]
+        }
+      ],
+      "circles_detected_count": 335,
+      "associated_hazards": [
+        {
+          "hazard_text": "Oil",
+          "keywords": [
+            "OIL"
+          ],
+          "score": 0.914,
+          "position": [
+            641,
+            464
+          ],
+          "near_circle": true,
+          "closest_circle_dist": 41.8
+        }
+      ]
+    },
+    {
+      "sheet_id": "1891-007",
+      "dimensions": {
+        "width": 1641,
+        "height": 1945
+      },
+      "elapsed_seconds": 1.17,
+      "total_texts_detected": 30,
+      "hazard_matches_count": 0,
+      "hazard_matches": [],
+      "circles_detected_count": 229,
+      "associated_hazards": []
+    },
+    {
+      "sheet_id": "1891-008",
+      "dimensions": {
+        "width": 1631,
+        "height": 1955
+      },
+      "elapsed_seconds": 2.71,
+      "total_texts_detected": 78,
+      "hazard_matches_count": 0,
+      "hazard_matches": [],
+      "circles_detected_count": 407,
+      "associated_hazards": []
+    },
+    {
+      "sheet_id": "1891-009",
+      "dimensions": {
+        "width": 1639,
+        "height": 1947
+      },
+      "elapsed_seconds": 2.53,
+      "total_texts_detected": 103,
+      "hazard_matches_count": 0,
+      "hazard_matches": [],
+      "circles_detected_count": 470,
+      "associated_hazards": []
+    },
+    {
+      "sheet_id": "1891-010",
+      "dimensions": {
+        "width": 1621,
+        "height": 1953
+      },
+      "elapsed_seconds": 5.38,
+      "total_texts_detected": 74,
+      "hazard_matches_count": 0,
+      "hazard_matches": [],
+      "circles_detected_count": 521,
+      "associated_hazards": []
+    },
+    {
+      "sheet_id": "1891-011",
+      "dimensions": {
+        "width": 1643,
+        "height": 1945
+      },
+      "elapsed_seconds": 1.36,
+      "total_texts_detected": 16,
+      "hazard_matches_count": 0,
+      "hazard_matches": [],
+      "circles_detected_count": 306,
+      "associated_hazards": []
+    },
+    {
+      "sheet_id": "1891-012",
+      "dimensions": {
+        "width": 1627,
+        "height": 1951
+      },
+      "elapsed_seconds": 1.67,
+      "total_texts_detected": 28,
+      "hazard_matches_count": 0,
+      "hazard_matches": [],
+      "circles_detected_count": 485,
+      "associated_hazards": []
+    },
+    {
+      "sheet_id": "1891-013",
+      "dimensions": {
+        "width": 1617,
+        "height": 1947
+      },
+      "elapsed_seconds": 2.95,
+      "total_texts_detected": 86,
+      "hazard_matches_count": 0,
+      "hazard_matches": [],
+      "circles_detected_count": 596,
+      "associated_hazards": []
+    },
+    {
+      "sheet_id": "1891-014",
+      "dimensions": {
+        "width": 1639,
+        "height": 1947
+      },
+      "elapsed_seconds": 2.54,
+      "total_texts_detected": 66,
+      "hazard_matches_count": 1,
+      "hazard_matches": [
+        {
+          "text": "FUEL:COAL.CITY WATERWORKS.",
+          "score": 0.886,
+          "box": [
+            [
+              915,
+              1046
+            ],
+            [
+              1087,
+              1046
+            ],
+            [
+              1087,
+              1062
+            ],
+            [
+              915,
+              1062
+            ]
+          ],
+          "keywords": [
+            "WATER"
+          ]
+        }
+      ],
+      "circles_detected_count": 322,
+      "associated_hazards": [
+        {
+          "hazard_text": "FUEL:COAL.CITY WATERWORKS.",
+          "keywords": [
+            "WATER"
+          ],
+          "score": 0.886,
+          "position": [
+            1001,
+            1054
+          ],
+          "near_circle": true,
+          "closest_circle_dist": 7.8
+        }
+      ]
+    },
+    {
+      "sheet_id": "1891-015",
+      "dimensions": {
+        "width": 1635,
+        "height": 1943
+      },
+      "elapsed_seconds": 3.5,
+      "total_texts_detected": 57,
+      "hazard_matches_count": 0,
+      "hazard_matches": [],
+      "circles_detected_count": 398,
+      "associated_hazards": []
+    },
+    {
+      "sheet_id": "1891-016",
+      "dimensions": {
+        "width": 1639,
+        "height": 1951
+      },
+      "elapsed_seconds": 1.81,
+      "total_texts_detected": 33,
+      "hazard_matches_count": 0,
+      "hazard_matches": [],
+      "circles_detected_count": 433,
+      "associated_hazards": []
+    },
+    {
+      "sheet_id": "1891-017",
+      "dimensions": {
+        "width": 1629,
+        "height": 1939
+      },
+      "elapsed_seconds": 2.31,
+      "total_texts_detected": 63,
+      "hazard_matches_count": 0,
+      "hazard_matches": [],
+      "circles_detected_count": 428,
+      "associated_hazards": []
+    },
+    {
+      "sheet_id": "1891-018",
+      "dimensions": {
+        "width": 1631,
+        "height": 1947
+      },
+      "elapsed_seconds": 1.99,
+      "total_texts_detected": 79,
+      "hazard_matches_count": 0,
+      "hazard_matches": [],
+      "circles_detected_count": 254,
+      "associated_hazards": []
+    },
+    {
+      "sheet_id": "1891-019",
+      "dimensions": {
+        "width": 1632,
+        "height": 1941
+      },
+      "elapsed_seconds": 4.0,
+      "total_texts_detected": 30,
+      "hazard_matches_count": 0,
+      "hazard_matches": [],
+      "circles_detected_count": 474,
+      "associated_hazards": []
+    },
+    {
+      "sheet_id": "1891-020",
+      "dimensions": {
+        "width": 1635,
+        "height": 1943
+      },
+      "elapsed_seconds": 1.97,
+      "total_texts_detected": 42,
+      "hazard_matches_count": 0,
+      "hazard_matches": [],
+      "circles_detected_count": 437,
+      "associated_hazards": []
+    },
+    {
+      "sheet_id": "1891-021",
+      "dimensions": {
+        "width": 1642,
+        "height": 1934
+      },
+      "elapsed_seconds": 5.0,
+      "total_texts_detected": 102,
+      "hazard_matches_count": 1,
+      "hazard_matches": [
+        {
+          "text": "UOHTS:OIL.",
+          "score": 0.758,
+          "box": [
+            [
+              272,
+              425
+            ],
+            [
+              330,
+              425
+            ],
+            [
+              330,
+              439
+            ],
+            [
+              272,
+              439
+            ]
+          ],
+          "keywords": [
+            "OIL"
+          ]
+        }
+      ],
+      "circles_detected_count": 779,
+      "associated_hazards": [
+        {
+          "hazard_text": "UOHTS:OIL.",
+          "keywords": [
+            "OIL"
+          ],
+          "score": 0.758,
+          "position": [
+            301,
+            432
+          ],
+          "near_circle": true,
+          "closest_circle_dist": 28.2
+        }
+      ]
+    }
+  ]
+}

@@ -7,9 +7,11 @@ __pycache__/
 *$py.class
 *.ipynb_checkpoints
 
-# Large data & model checkpoints
+# Large data & raw maps
+data/samples/
 data/raw/
 data/tiffs/
+data/spike_results/*_annotated.jpg
 *.tiff
 *.tif
 *.tar.gz
