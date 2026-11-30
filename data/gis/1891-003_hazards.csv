@@ -1,0 +1,7 @@
+id,class_name,confidence,centroid_lat,centroid_lon,parent_sheet,historical_year,astm_e1527_status,hazard_description,rmse_meters
+hazard_1891-003_0000,rotulo_tanque,0.961,41.2387223,-77.0093258,1891-003,1891,"Corroborating Evidence: Cartographic Hazard Label","Historical Chemical or Fuel Label",0.0
+hazard_1891-003_0001,rotulo_tanque,0.919,41.238798,-77.0081605,1891-003,1891,"Corroborating Evidence: Cartographic Hazard Label","Historical Chemical or Fuel Label",0.0
+hazard_1891-003_0002,rotulo_tanque,0.88,41.2390505,-77.0084106,1891-003,1891,"Corroborating Evidence: Cartographic Hazard Label","Historical Chemical or Fuel Label",0.0
+hazard_1891-003_0003,rotulo_tanque,0.878,41.2386646,-77.0076724,1891-003,1891,"Corroborating Evidence: Cartographic Hazard Label","Historical Chemical or Fuel Label",0.0
+hazard_1891-003_0004,tanque_circular,0.65,41.2377919,-77.010845,1891-003,1891,"High Risk: Historical Recognized Environmental Condition (HREC)","Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)",0.0
+hazard_1891-003_0005,tanque_circular,0.65,41.2436919,-77.0102715,1891-003,1891,"High Risk: Historical Recognized Environmental Condition (HREC)","Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)",0.0

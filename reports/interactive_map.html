@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hazard-Scan: Visor GIS de Pasivos Ambientales Históricos (Sanborn 1891)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <style>
+    body, html { margin: 0; padding: 0; height: 100%; width: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    #map { height: 100%; width: 100%; }
+    .dashboard-panel {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 16px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+      max-width: 340px;
+      border-left: 5px solid #d32f2f;
+    }
+    .dashboard-panel h2 { margin: 0 0 6px 0; font-size: 17px; color: #1a202c; }
+    .dashboard-panel p { margin: 4px 0; font-size: 13px; color: #4a5568; line-height: 1.4; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; text-transform: uppercase; margin-right: 4px; }
+    .badge-hrec { background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
+    .badge-label { background: #e3f2fd; color: #1565c0; border: 1px solid #bbdefb; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 6px 0; }
+    .stat-card { background: #f7fafc; padding: 8px; border-radius: 6px; border: 1px solid #edf2f7; text-align: center; }
+    .stat-num { font-size: 18px; font-weight: bold; color: #2d3748; }
+    .stat-label { font-size: 11px; color: #718096; }
+    .custom-popup .leaflet-popup-content-wrapper { border-radius: 8px; box-shadow: 0 3px 14px rgba(0,0,0,0.25); }
+    .popup-title { font-weight: bold; font-size: 14px; margin-bottom: 4px; }
+    .popup-desc { font-size: 12px; color: #4a5568; margin-bottom: 6px; }
+    .popup-meta { font-size: 11px; color: #718096; border-top: 1px solid #e2e8f0; padding-top: 4px; }
+  </style>
+</head>
+<body>
+
+  <div id="map"></div>
+
+  <div class="dashboard-panel">
+    <h2>Hazard-Scan (Sanborn 1891)</h2>
+    <p><strong>Auditoría Ambiental:</strong> ASTM E1527-21 (Phase I ESA)</p>
+    <p><strong>Hoja Histórica:</strong> Williamsport, PA (Sheet 1891-003)</p>
+    
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num" id="total-tanks" style="color: #c62828;">2</div>
+        <div class="stat-label">Tanques (HREC)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="total-labels" style="color: #1565c0;">4</div>
+        <div class="stat-label">Rótulos Químicos</div>
+      </div>
+    </div>
+
+    <p style="margin-top: 10px; font-size: 11.5px;">
+      <span class="badge badge-hrec">● Tanque Cilíndrico</span>
+      <span class="badge badge-label">● Rótulo Químico</span>
+    </p>
+    <p style="font-size: 11px; color: #a0aec0; margin-top: 6px;">Detección con YOLOv11 + OCR + Georreferenciador EPSG:4326</p>
+  </div>
+
+  <script>
+    // 1. Initialize Map centered on Williamsport, PA
+    const map = L.map('map', {
+      center: [41.2405, -77.0090],
+      zoom: 16
+    });
+
+    // 2. Base Layers (OpenStreetMap + Esri World Imagery Satellite)
+    const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap contributors | Hazard-Scan'
+    });
+
+    const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
+    });
+
+    // Add satellite as default
+    satelliteLayer.addTo(map);
+
+    const baseMaps = {
+      "Satélite (Esri World Imagery)": satelliteLayer,
+      "Callejero (OpenStreetMap)": osmLayer
+    };
+
+    // 3. Embedded GeoJSON Data (Generated from scan_full_sheet.py)
+    const hazardsGeoJSON = {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[
+              [-77.0108206, 41.2387728],
+              [-77.007831, 41.2387728],
+              [-77.007831, 41.2386718],
+              [-77.0108206, 41.2386718],
+              [-77.0108206, 41.2387728]
+            ]]
+          },
+          "properties": {
+            "id": "hazard_1891-003_0000",
+            "class_name": "rotulo_tanque",
+            "confidence": 0.961,
+            "parent_sheet": "1891-003",
+            "astm_e1527_status": "Corroborating Evidence: Cartographic Hazard Label",
+            "hazard_description": "Historical Chemical or Fuel Label (Confidence 96.1%)",
+            "centroid_lat": 41.2387223,
+            "centroid_lon": -77.0093258
+          }
+        },
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[
+              [-77.0108328, 41.2388594],
+              [-77.0054881, 41.2388594],
+              [-77.0054881, 41.2387367],
+              [-77.0108328, 41.2387367],
+              [-77.0108328, 41.2388594]
+            ]]
+          },
+          "properties": {
+            "id": "hazard_1891-003_0001",
+            "class_name": "rotulo_tanque",
+            "confidence": 0.919,
+            "parent_sheet": "1891-003",
+            "astm_e1527_status": "Corroborating Evidence: Cartographic Hazard Label",
+            "hazard_description": "Historical Chemical or Fuel Label (Confidence 91.9%)",
+            "centroid_lat": 41.2387980,
+            "centroid_lon": -77.0081605
+          }
+        },
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[
+              [-77.010845, 41.2391262],
+              [-77.0059762, 41.2391262],
+              [-77.0059762, 41.2389748],
+              [-77.010845, 41.2389748],
+              [-77.010845, 41.2391262]
+            ]]
+          },
+          "properties": {
+            "id": "hazard_1891-003_0002",
+            "class_name": "rotulo_tanque",
+            "confidence": 0.880,
+            "parent_sheet": "1891-003",
+            "astm_e1527_status": "Corroborating Evidence: Cartographic Hazard Label",
+            "hazard_description": "Historical Chemical or Fuel Label (Confidence 88.0%)",
+            "centroid_lat": 41.2390505,
+            "centroid_lon": -77.0084106
+          }
+        },
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[
+              [-77.0099298, 41.2387223],
+              [-77.0054149, 41.2387223],
+              [-77.0054149, 41.2386069],
+              [-77.0099298, 41.2386069],
+              [-77.0099298, 41.2387223]
+            ]]
+          },
+          "properties": {
+            "id": "hazard_1891-003_0003",
+            "class_name": "rotulo_tanque",
+            "confidence": 0.878,
+            "parent_sheet": "1891-003",
+            "astm_e1527_status": "Corroborating Evidence: Cartographic Hazard Label",
+            "hazard_description": "Historical Chemical or Fuel Label (Confidence 87.8%)",
+            "centroid_lat": 41.2386646,
+            "centroid_lon": -77.0076724
+          }
+        },
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[
+              [-77.0110647, 41.2379217],
+              [-77.0106254, 41.2379217],
+              [-77.0106254, 41.237662],
+              [-77.0110647, 41.237662],
+              [-77.0110647, 41.2379217]
+            ]]
+          },
+          "properties": {
+            "id": "hazard_1891-003_0004",
+            "class_name": "tanque_circular",
+            "confidence": 0.650,
+            "parent_sheet": "1891-003",
+            "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)",
+            "hazard_description": "Industrial Storage Tank Structure (Petroleum / Chemicals)",
+            "centroid_lat": 41.2377919,
+            "centroid_lon": -77.0108450
+          }
+        },
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[
+              [-77.010784, 41.2439948],
+              [-77.009759, 41.2439948],
+              [-77.009759, 41.243389],
+              [-77.010784, 41.243389],
+              [-77.010784, 41.2439948]
+            ]]
+          },
+          "properties": {
+            "id": "hazard_1891-003_0005",
+            "class_name": "tanque_circular",
+            "confidence": 0.650,
+            "parent_sheet": "1891-003",
+            "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)",
+            "hazard_description": "Large Industrial Bulk Storage Tank (84x84 px)",
+            "centroid_lat": 41.2436919,
+            "centroid_lon": -77.0102715
+          }
+        }
+      ]
+    };
+
+    // 4. Style and Render Polygons
+    const hazardsLayer = L.geoJSON(hazardsGeoJSON, {
+      style: function(feature) {
+        const isTank = feature.properties.class_name === 'tanque_circular';
+        return {
+          color: isTank ? '#d32f2f' : '#1976d2',
+          weight: 2.5,
+          opacity: 0.9,
+          fillColor: isTank ? '#ef5350' : '#42a5f5',
+          fillOpacity: 0.4
+        };
+      },
+      onEachFeature: function(feature, layer) {
+        const p = feature.properties;
+        const isTank = p.class_name === 'tanque_circular';
+        const badgeClass = isTank ? 'badge-hrec' : 'badge-label';
+
+        const popupContent = `
+          <div class="custom-popup">
+            <div class="popup-title" style="color: ${isTank ? '#c62828' : '#1565c0'};">
+              ${isTank ? '⚠️ ' + p.class_name : '🏷️ ' + p.class_name}
+            </div>
+            <div style="margin: 4px 0;">
+              <span class="badge ${badgeClass}">${p.astm_e1527_status}</span>
+            </div>
+            <div class="popup-desc">${p.hazard_description}</div>
+            <div class="popup-meta">
+              <strong>ID:</strong> ${p.id}<br/>
+              <strong>Confianza IA:</strong> ${(p.confidence * 100).toFixed(1)}%<br/>
+              <strong>Hoja Histórica:</strong> Sanborn ${p.parent_sheet} (1891)<br/>
+              <strong>Coordenadas:</strong> Lat ${p.centroid_lat.toFixed(6)}, Lon ${p.centroid_lon.toFixed(6)}
+            </div>
+          </div>
+        `;
+        layer.bindPopup(popupContent);
+
+        // Also add a centroid circle marker
+        const marker = L.circleMarker([p.centroid_lat, p.centroid_lon], {
+          radius: isTank ? 7 : 5,
+          fillColor: isTank ? '#c62828' : '#1565c0',
+          color: '#ffffff',
+          weight: 2,
+          opacity: 1,
+          fillOpacity: 0.9
+        }).bindPopup(popupContent);
+        marker.addTo(map);
+      }
+    }).addTo(map);
+
+    // Zoom map to bounds of hazards
+    map.fitBounds(hazardsLayer.getBounds().pad(0.3));
+
+    const overlayMaps = {
+      "Pasivos Históricos (Sanborn)": hazardsLayer
+    };
+
+    L.control.layers(baseMaps, overlayMaps, { collapsed: false }).addTo(map);
+  </script>
+</body>
+</html>

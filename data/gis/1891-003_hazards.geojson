@@ -1,0 +1,299 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -77.0108206,
+              41.2387728
+            ],
+            [
+              -77.007831,
+              41.2387728
+            ],
+            [
+              -77.007831,
+              41.2386718
+            ],
+            [
+              -77.0108206,
+              41.2386718
+            ],
+            [
+              -77.0108206,
+              41.2387728
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "hazard_1891-003_0000",
+        "class_name": "rotulo_tanque",
+        "confidence": 0.961,
+        "parent_sheet": "1891-003",
+        "historical_year": 1891,
+        "astm_e1527_status": "Corroborating Evidence: Cartographic Hazard Label",
+        "hazard_description": "Historical Chemical or Fuel Label",
+        "pixel_bbox": [
+          1162.0,
+          1002.0,
+          245.0,
+          14.0
+        ],
+        "centroid_lon": -77.0093258,
+        "centroid_lat": 41.2387223,
+        "rmse_meters": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -77.0108328,
+              41.2388594
+            ],
+            [
+              -77.0054881,
+              41.2388594
+            ],
+            [
+              -77.0054881,
+              41.2387367
+            ],
+            [
+              -77.0108328,
+              41.2387367
+            ],
+            [
+              -77.0108328,
+              41.2388594
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "hazard_1891-003_0001",
+        "class_name": "rotulo_tanque",
+        "confidence": 0.919,
+        "parent_sheet": "1891-003",
+        "historical_year": 1891,
+        "astm_e1527_status": "Corroborating Evidence: Cartographic Hazard Label",
+        "hazard_description": "Historical Chemical or Fuel Label",
+        "pixel_bbox": [
+          1161.0,
+          990.0,
+          438.0,
+          17.0
+        ],
+        "centroid_lon": -77.0081605,
+        "centroid_lat": 41.238798,
+        "rmse_meters": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -77.010845,
+              41.2391262
+            ],
+            [
+              -77.0059762,
+              41.2391262
+            ],
+            [
+              -77.0059762,
+              41.2389748
+            ],
+            [
+              -77.010845,
+              41.2389748
+            ],
+            [
+              -77.010845,
+              41.2391262
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "hazard_1891-003_0002",
+        "class_name": "rotulo_tanque",
+        "confidence": 0.88,
+        "parent_sheet": "1891-003",
+        "historical_year": 1891,
+        "astm_e1527_status": "Corroborating Evidence: Cartographic Hazard Label",
+        "hazard_description": "Historical Chemical or Fuel Label",
+        "pixel_bbox": [
+          1160.0,
+          953.0,
+          399.0,
+          21.0
+        ],
+        "centroid_lon": -77.0084106,
+        "centroid_lat": 41.2390505,
+        "rmse_meters": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -77.0099298,
+              41.2387223
+            ],
+            [
+              -77.0054149,
+              41.2387223
+            ],
+            [
+              -77.0054149,
+              41.2386069
+            ],
+            [
+              -77.0099298,
+              41.2386069
+            ],
+            [
+              -77.0099298,
+              41.2387223
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "hazard_1891-003_0003",
+        "class_name": "rotulo_tanque",
+        "confidence": 0.878,
+        "parent_sheet": "1891-003",
+        "historical_year": 1891,
+        "astm_e1527_status": "Corroborating Evidence: Cartographic Hazard Label",
+        "hazard_description": "Historical Chemical or Fuel Label",
+        "pixel_bbox": [
+          1235.0,
+          1009.0,
+          370.0,
+          16.0
+        ],
+        "centroid_lon": -77.0076724,
+        "centroid_lat": 41.2386646,
+        "rmse_meters": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -77.0110647,
+              41.2379217
+            ],
+            [
+              -77.0106254,
+              41.2379217
+            ],
+            [
+              -77.0106254,
+              41.237662
+            ],
+            [
+              -77.0110647,
+              41.237662
+            ],
+            [
+              -77.0110647,
+              41.2379217
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "hazard_1891-003_0004",
+        "class_name": "tanque_circular",
+        "confidence": 0.65,
+        "parent_sheet": "1891-003",
+        "historical_year": 1891,
+        "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)",
+        "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)",
+        "pixel_bbox": [
+          1142.0,
+          1120.0,
+          36.0,
+          36.0
+        ],
+        "centroid_lon": -77.010845,
+        "centroid_lat": 41.2377919,
+        "rmse_meters": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -77.010784,
+              41.2439948
+            ],
+            [
+              -77.009759,
+              41.2439948
+            ],
+            [
+              -77.009759,
+              41.243389
+            ],
+            [
+              -77.010784,
+              41.243389
+            ],
+            [
+              -77.010784,
+              41.2439948
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "hazard_1891-003_0005",
+        "class_name": "tanque_circular",
+        "confidence": 0.65,
+        "parent_sheet": "1891-003",
+        "historical_year": 1891,
+        "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)",
+        "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)",
+        "pixel_bbox": [
+          1165.0,
+          278.0,
+          84.0,
+          84.0
+        ],
+        "centroid_lon": -77.0102715,
+        "centroid_lat": 41.2436919,
+        "rmse_meters": 0.0
+      }
+    }
+  ]
+}
