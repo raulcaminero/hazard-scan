@@ -3,13 +3,15 @@
 **Pipeline Automatizado de Visión por Computadora y Deep Learning para la Detección y Geolocalización de Pasivos Ambientales Históricos en Mapas Sanborn (1880–1922)**
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/raulcaminero/hazard-scan/blob/main/notebooks/train_colab.ipynb)
+[![CI Tests](https://github.com/raulcaminero/hazard-scan/actions/workflows/ci.yml/badge.svg)](https://github.com/raulcaminero/hazard-scan/actions)
+[![Docker Ready](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](Dockerfile)
 [![Phase 0: Passed](https://img.shields.io/badge/Fase%200%20(Spike)-Passed%20(14%20Hits)-brightgreen)](docs/fase0_spike_report.md)
 [![Phase 1: Dataset](https://img.shields.io/badge/Fase%201%20(Data)-209%20Tiles%20Tiled%20%26%20Labeled-blue)](docs/guia_etiquetado.md)
 [![Phase 2: YOLOv11](https://img.shields.io/badge/Fase%202%20(YOLOv11)-mAP%4050%2064.9%25%20(Tanks)-brightgreen)](docs/TECHNICAL_REPORT.md)
 [![Phase 3: Georeferencing](https://img.shields.io/badge/Fase%203%20(GIS)-Completed%20(PA%20%26%20TX)-brightgreen)](src/georeferencer.py)
 [![Web Dashboard](https://img.shields.io/badge/Web%20App-Flask%20%26%20Leaflet-emerald)](src/app.py)
-[![Tests: 14 Passed](https://img.shields.io/badge/Tests-14%2F14%20Passing-brightgreen)](tests/)
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-blue)](https://www.python.org/)
+[![Tests: 15 Passed](https://img.shields.io/badge/Tests-15%2F15%20Passing-brightgreen)](tests/)
+[![Python 3.10 | 3.11 | 3.12](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
@@ -104,9 +106,32 @@ hazard-scan/
 
 ## 5. Instalación y Uso Rápido
 
-### Requisitos Previos
-* Python 3.10 o superior (recomendado 3.12).
-* Git.
+### Opción A: Despliegue con Docker y Docker Compose (Recomendado)
+
+El entorno de producción empaqueta todas las dependencias del sistema (OpenCV, RapidOCR, Tesseract, ONNX Runtime y Flask) en una imagen autocontenida:
+
+```bash
+# 1. Clonar el repositorio
+git clone https://github.com/raulcaminero/hazard-scan.git
+cd hazard-scan
+
+# 2. Iniciar el servicio con Docker Compose
+docker compose up --build -d
+
+# 3. Verificar estado del contenedor y healthcheck
+docker compose ps
+docker compose logs -f
+
+# 4. Abrir en el navegador:
+# http://localhost:5000
+
+# 5. Detener el servicio cuando termine:
+docker compose down
+```
+
+### Opción B: Instalación Local con Entorno Virtual
+
+Requisitos: Python 3.10 o superior (recomendado 3.12) y Git.
 
 ```bash
 # 1. Clonar el repositorio
@@ -120,8 +145,8 @@ source .venv/Scripts/activate  # En Windows: .venv\Scripts\activate
 # 3. Instalar dependencias
 pip install -r requirements.txt
 
-# 4. Correr la suite de pruebas unitarias automatizadas (14 tests)
-python -m unittest discover tests
+# 4. Correr la suite de pruebas unitarias automatizadas (15 tests)
+python -m unittest discover tests -v
 
 # 5. Iniciar la aplicación web interactiva de auditoría
 python src/app.py

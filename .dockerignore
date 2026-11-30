@@ -1,0 +1,28 @@
+# Git & CI/CD
+.git/
+.github/
+
+# Python Virtual Environments & Caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.pytest_cache/
+.coverage
+htmlcov/
+
+# Raw Map Files & Generated Outputs
+data/tiffs/
+data/app_outputs/uploads/*
+data/app_outputs/*.geojson
+data/app_outputs/*.csv
+data/app_outputs/*.jpg
+data/raw/
+
+# IDE & OS Artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

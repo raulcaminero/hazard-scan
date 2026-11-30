@@ -188,6 +188,19 @@ def scan_map():
     )
 
 
+@app.route("/api/health", methods=["GET"])
+def health_check():
+    """Healthcheck endpoint for Docker containers and monitoring probes."""
+    return jsonify(
+        {
+            "status": "healthy",
+            "service": "hazard-scan-web",
+            "version": "1.0.0",
+            "timestamp": time.time(),
+        }
+    )
+
+
 @app.route("/outputs/<path:filename>")
 def serve_output(filename: str):
     """Serve generated GeoJSON, CSV, and preview images."""
@@ -195,4 +208,8 @@ def serve_output(filename: str):
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    import os
+    host = os.environ.get("HAZARD_SCAN_HOST", "127.0.0.1")
+    port = int(os.environ.get("HAZARD_SCAN_PORT", "5000"))
+    logger.info("Starting Hazard-Scan Web Platform on http://%s:%d", host, port)
+    app.run(host=host, port=port, debug=False)

@@ -37,6 +37,14 @@ class TestWebApp(unittest.TestCase):
         self.assertEqual(res.status_code, 400)
         self.assertIn("error", res.get_json())
 
+    def test_health_endpoint(self):
+        res = self.client.get("/api/health")
+        self.assertEqual(res.status_code, 200)
+        data = res.get_json()
+        self.assertEqual(data["status"], "healthy")
+        self.assertEqual(data["service"], "hazard-scan-web")
+        self.assertIn("version", data)
+
 
 if __name__ == "__main__":
     unittest.main()
