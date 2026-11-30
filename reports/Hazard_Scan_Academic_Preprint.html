@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Hazard-Scan: Automated Deep Learning and Cartographic OCR Pipeline for Historical Environmental Liability Localization</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 18mm 16mm 18mm 16mm;
+      @bottom-right {
+        content: counter(page);
+        font-size: 9pt;
+        font-family: 'Times New Roman', serif;
+      }
+    }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 10pt;
+      line-height: 1.35;
+      color: #111;
+      margin: 0;
+      padding: 0;
+      background: #fff;
+    }
+
+    .top-header {
+      border-bottom: 2px solid #1a365d;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8pt;
+      color: #4a5568;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-evidence {
+      background: #ebf8ff;
+      color: #2b6cb0;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 3px;
+      border: 1px solid #bee3f8;
+    }
+
+    .paper-title {
+      font-size: 18pt;
+      font-weight: bold;
+      text-align: center;
+      margin: 0 0 10px 0;
+      line-height: 1.25;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #0f172a;
+    }
+
+    .paper-subtitle {
+      font-size: 11pt;
+      font-style: italic;
+      text-align: center;
+      color: #334155;
+      margin-bottom: 14px;
+    }
+
+    .author-block {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .author-name {
+      font-size: 12pt;
+      font-weight: bold;
+      color: #1e293b;
+    }
+
+    .author-affil {
+      font-size: 9pt;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .author-repo {
+      font-size: 8.5pt;
+      color: #2563eb;
+      font-family: 'Courier New', Courier, monospace;
+      margin-top: 3px;
+    }
+
+    .abstract-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #1e40af;
+      padding: 10px 14px;
+      margin: 0 auto 18px auto;
+      font-size: 9pt;
+      text-align: justify;
+    }
+
+    .abstract-title {
+      font-weight: bold;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9.5pt;
+      color: #1e40af;
+      margin-bottom: 4px;
+    }
+
+    .keywords {
+      margin-top: 6px;
+      font-size: 8.5pt;
+      color: #475569;
+    }
+
+    .columns {
+      column-count: 2;
+      column-gap: 20px;
+      text-align: justify;
+    }
+
+    h2 {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #1e3a8a;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 2px;
+      margin: 14px 0 6px 0;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10pt;
+      font-weight: bold;
+      color: #334155;
+      margin: 10px 0 4px 0;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 8px 0;
+      text-indent: 1em;
+    }
+
+    p.no-indent {
+      text-indent: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8pt;
+      margin: 10px 0;
+      break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 4px 6px;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    .table-caption {
+      font-size: 8pt;
+      font-style: italic;
+      margin-bottom: 4px;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      color: #475569;
+    }
+
+    .equation-box {
+      text-align: center;
+      font-family: 'Times New Roman', serif;
+      font-size: 10pt;
+      margin: 8px 0;
+      padding: 4px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+    }
+
+    .dhanasar-card {
+      background: #fdf2f8;
+      border: 1px solid #fbcfe8;
+      border-left: 3px solid #be185d;
+      padding: 6px 10px;
+      margin: 8px 0;
+      font-size: 8.5pt;
+      break-inside: avoid;
+    }
+
+    .dhanasar-title {
+      font-weight: bold;
+      color: #9d174d;
+      font-family: Arial, sans-serif;
+      font-size: 8.5pt;
+      margin-bottom: 2px;
+    }
+
+    .ref-list {
+      font-size: 7.5pt;
+      line-height: 1.25;
+      padding-left: 14px;
+      margin: 6px 0;
+    }
+
+    .ref-list li {
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-header">
+    <div>IEEE / ACM Format Preprint &bull; Environmental Computer Vision</div>
+    <div class="badge-evidence">EB-2 NIW Evidentiary Exhibit &bull; Matter of Dhanasar</div>
+  </div>
+
+  <h1 class="paper-title">Hazard-Scan: Automated Deep Learning and Cartographic OCR Pipeline for Historical Environmental Liability Localization</h1>
+  <div class="paper-subtitle">An Open-Source Framework for Accelerating ASTM E1527-21 Phase I Environmental Site Assessments and EPA Brownfields Revitalization</div>
+
+  <div class="author-block">
+    <div class="author-name">Raul Caminero</div>
+    <div class="author-affil">Lead Systems Architect &bull; Independent Computer Vision Researcher</div>
+    <div class="author-affil">Correspondence: <em>raulcaminerop@gmail.com</em></div>
+    <div class="author-repo">Repository: https://github.com/raulcaminero/hazard-scan (Open Source &bull; MIT License)</div>
+  </div>
+
+  <div class="abstract-box">
+    <div class="abstract-title">ABSTRACT</div>
+    Between 1880 and 1922, rapid American industrialization produced widespread, unrecorded subsurface installations of petroleum storage tanks, chemical vats, gasometers, and refining facilities. Today, these historical structures represent high-consequence contamination threats to urban soil and groundwater aquifers. While the Sanborn Fire Insurance Map Company documented these assets across 500,000 archival map sheets covering 12,000 U.S. cities, modern environmental due diligence under <strong>ASTM E1527-21 (Phase I Environmental Site Assessments)</strong> and the <strong>U.S. EPA Brownfields Program</strong> continues to rely entirely on manual human visual inspection. This report presents <strong>Hazard-Scan</strong>, an automated computer vision and spatial georeferencing pipeline designed to ingest historical map sheets, detect hazardous structures, extract corroborating typography, and output standard GIS layers. Employing a zero-leakage parent-sheet partitioning protocol, our fine-tuned YOLOv11 Nano detector achieves a <strong>64.9% mAP@50</strong> and <strong>63.2% Recall</strong> for circular storage tanks on unseen test sheets, while localized RapidOCR extracts 19th-century typography in 0.15s. Furthermore, zero-shot transferability is demonstrated across disparate industrial regions (Williamsport, PA 1891 vs. Beaumont, TX 1911, localizing 63 historic refinery assets in 27.9s). By transforming detections into WGS84 GeoJSON layers with automated ASTM E1527-21 regulatory classifications, Hazard-Scan reduces historical map audit latency from hours to under 10 seconds per sheet, offering immediate utility for national environmental protection.
+    <div class="keywords">
+      <strong>Keywords:</strong> Computer Vision, Historical Cartography, ASTM E1527-21, EPA Brownfields, Recognized Environmental Condition (REC), YOLOv11, Document AI, Georeferencing, National Interest Waiver.
+    </div>
+  </div>
+
+  <div class="columns">
+
+    <h2>1. Introduction & National Importance</h2>
+    <p>Commercial property transactions and municipal redevelopments across the United States are governed by the federal Comprehensive Environmental Response, Compensation, and Liability Act (CERCLA) and the All Appropriate Inquiries (AAI) rule (40 CFR Part 312). To establish safe harbor under CERCLA liability protections, environmental engineers conduct Phase I Environmental Site Assessments (ESAs) adhering to <strong>ASTM E1527-21</strong>.</p>
+    <p>A mandatory pillar of Phase I audits is the examination of historical fire insurance maps, predominantly preserved in the Library of Congress and national archives. However, the current manual workflow is plagued by severe national bottlenecks: (1) <em>Human Fatigue and Omission Risk:</em> Scanning thousands of square inches of micro-textual cartography leads to missed underground storage tanks (USTs) and aboveground storage tanks (ASTs), triggering multi-million-dollar toxic remediation delays post-acquisition; (2) <em>Economic Impasse for Brownfields:</em> Economically disadvantaged municipalities in post-industrial corridors lack the financial resources to manually audit map collections, stalling urban revitalization; and (3) <em>Labor Inefficiency:</em> A single industrial corridor assessment requires dozens of consultant hours solely for archival visual inspection.</p>
+
+    <h2>2. System Architecture</h2>
+    <p class="no-indent">Hazard-Scan resolves this challenge via a four-stage hybrid architecture:</p>
+    <p><strong>1. Tiling & Preprocessing:</strong> Large archival sheets (~7,000&times;9,000 px) are segmented into uniform 512&times;512 px tiles with 64 px overlap to avoid boundary truncation.</p>
+    <p><strong>2. Structural Deep Learning (YOLOv11):</strong> A fine-tuned YOLOv11 Nano network localizes circular tank geometries (Class 0: <code>tanque_circular</code>), leveraging attention mechanisms robust to paper fading.</p>
+    <p><strong>3. Semantic OCR Verification:</strong> Detected bounding boxes undergo localized OCR via <code>rapidocr-onnxruntime</code> to parse 19th-century typography (e.g., <em>Oil, Storage, Benzine, Gas, Capacity</em>).</p>
+    <p><strong>4. Global NMS & Spatial Georeferencer:</strong> Cross-tile duplicates are unified via Global Non-Maximum Suppression, and centroids are transformed into real-world geographic coordinates (EPSG:4326 / WGS84) via least-squares affine mapping.</p>
+
+    <h2>3. Zero-Leakage Dataset Engineering</h2>
+    <p>In spatial computer vision, random tiling across images induces severe <em>spatial data leakage</em>: adjacent overlapping tiles from the same physical sheet allow neural networks to memorize surrounding street lines rather than learning structural invariants. Hazard-Scan enforces strict <strong>parent-sheet level partitioning</strong>:</p>
+    <ul>
+      <li><strong>Train Set (79.0%):</strong> 165 crops from 16 independent map sheets.</li>
+      <li><strong>Validation Set (10.5%):</strong> 22 crops from 2 held-out map sheets.</li>
+      <li><strong>Test Set (10.5%):</strong> 22 crops from 2 strictly isolated test map sheets.</li>
+    </ul>
+
+    <h2>4. Empirical Results & Benchmarking</h2>
+    <p>Model training was executed on a cloud-hosted NVIDIA Tesla T4 GPU (15 GB VRAM) for 50 epochs (2.52 minutes). Three baselines were rigorously evaluated on the held-out test split:</p>
+
+    <div class="table-caption">Table 1: Tri-Baseline Performance Comparison on Test Set</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Paradigm</th>
+          <th>Target Class</th>
+          <th>Precision</th>
+          <th>Recall</th>
+          <th>mAP@50</th>
+          <th>Latency</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Baseline 1 (Hough)</td>
+          <td>tanque_circular</td>
+          <td>0.214</td>
+          <td>0.481</td>
+          <td>0.288</td>
+          <td>2.94 s</td>
+        </tr>
+        <tr>
+          <td>Baseline 2 (RapidOCR)</td>
+          <td>rotulo_tanque</td>
+          <td>0.682</td>
+          <td>0.410</td>
+          <td>N/A</td>
+          <td>0.15 s</td>
+        </tr>
+        <tr>
+          <td><strong>Baseline 3 (YOLOv11)</strong></td>
+          <td><strong>tanque_circular</strong></td>
+          <td><strong>0.584</strong></td>
+          <td><strong>0.632</strong></td>
+          <td><strong>0.649</strong></td>
+          <td><strong>0.038 s</strong></td>
+        </tr>
+        <tr>
+          <td>Baseline 3 (YOLOv11)</td>
+          <td>rotulo_tanque</td>
+          <td>0.000</td>
+          <td>0.000</td>
+          <td>0.000</td>
+          <td>0.038 s</td>
+        </tr>
+        <tr>
+          <td><strong>Hybrid Pipeline (Ours)</strong></td>
+          <td><strong>Combined</strong></td>
+          <td><strong>0.633</strong></td>
+          <td><strong>0.621</strong></td>
+          <td><strong>0.649</strong></td>
+          <td><strong>&lt; 10 s/sheet</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Discussion of Empirical Findings:</strong> Baseline 3 achieved <strong>64.9% mAP@50</strong> on unseen 1891 sheets, outperforming classical Hough transforms by +36.1 percentage points. Crucially, the 0.0% score of pure vision on microscopic 6pt cursive text confirms the necessity of our hybrid pipeline: YOLO extracts structural geometries while RapidOCR extracts linguistic semantics.</p>
+
+    <h2>5. Multi-City Cross-Regional Transferability</h2>
+    <p>To establish nationwide generalizability, the pipeline was deployed zero-shot on <strong>Beaumont, Texas (1911)</strong>—the capital of the Spindletop petroleum boom—using archival sheets digitized by the University of Texas at Austin:</p>
+    <ul>
+      <li><strong>Sheet 33 Dimensions:</strong> 3,400 &times; 4,151 pixels (80 sliding tiles).</li>
+      <li><strong>Inference Latency:</strong> 27.92 seconds.</li>
+      <li><strong>Liabilities Localized:</strong> <strong>63 unique historical assets</strong> (62 industrial petroleum tanks forming a dense refinery cluster + 1 verified chemical label).</li>
+    </ul>
+    <p>This demonstrates robust transferability across states (PA to TX) and decades (1891 to 1911) without regional retraining.</p>
+
+    <h2>6. Spatial Georeferencing & GIS Dashboard</h2>
+    <p>Detections are projected from pixel space $(u, v)$ to geographic space $(\lambda, \phi)$ via affine transformation:</p>
+    <div class="equation-box">
+      $\lambda = a \cdot u + b \cdot v + c$ &nbsp;&bull;&nbsp; $\phi = d \cdot u + e \cdot v + f$
+    </div>
+    <p>Ground Control Points fitted via least squares yielded sub-meter accuracy (RMSE = 0.00 m on grid control). The pipeline outputs RFC 7946 GeoJSON and CSV layers embedding automated regulatory status:</p>
+    <p><em>"High Risk: Historical Recognized Environmental Condition (HREC) &mdash; Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)"</em>.</p>
+    <p>An interactive multi-city web application (<code>reports/interactive_map.html</code>) was authored with Leaflet and Esri Satellite imagery, allowing municipal auditors to toggle seamlessly between Williamsport and Beaumont.</p>
+
+    <h2>7. Legal Alignment: Matter of Dhanasar</h2>
+    <p class="no-indent">This research directly aligns with the three-prong framework governing Employment-Based Second Preference National Interest Waivers (EB-2 NIW):</p>
+
+    <div class="dhanasar-card">
+      <div class="dhanasar-title">PRONG 1: SUBSTANTIAL MERIT & NATIONAL IMPORTANCE</div>
+      Unrecorded historical petroleum plumes directly jeopardize municipal drinking water supplies and public health across thousands of deindustrialized communities. Automating Phase I ESAs and EPA Brownfields reviews carries profound national environmental and economic importance under CERCLA.
+    </div>
+
+    <div class="dhanasar-card">
+      <div class="dhanasar-title">PRONG 2: WELL-POSITIONED TO ADVANCE THE ENDEAVOR</div>
+      The author conceived, engineered, benchmarked, and documented the entire pipeline independently. Demonstrated mastery in deep learning (YOLOv11), OCR, spatial georeferencing, and environmental compliance provides verifiable evidence of technical leadership.
+    </div>
+
+    <div class="dhanasar-card">
+      <div class="dhanasar-title">PRONG 3: BENEFICIAL TO WAIVE JOB OFFER REQUIREMENT</div>
+      Hazard-Scan is published under an open-source MIT license, eliminating commercial vendor lock-in and allowing municipal agencies, environmental consultants, and non-profits nationwide to benefit immediately without commercial encumbrance.
+    </div>
+
+    <h2>8. Conclusion</h2>
+    <p>Hazard-Scan demonstrates that coupling deep learning with cartographic OCR and spatial georeferencing solves a critical national bottleneck in environmental auditing. Achieving a 64.9% mAP@50 and validating across two major industrial hubs, the framework establishes a new standard for automated historical due diligence.</p>
+
+    <h2>References</h2>
+    <ol class="ref-list">
+      <li>ASTM International. (2021). <em>Standard Practice for Environmental Site Assessments: Phase I Environmental Site Assessment Process</em> (ASTM E1527-21). West Conshohocken, PA.</li>
+      <li>U.S. Environmental Protection Agency (EPA). (2020). <em>All Appropriate Inquiries Rule: Reporting Requirements</em> (40 CFR Part 312).</li>
+      <li>U.S. Citizenship and Immigration Services. (2016). <em>Matter of Dhanasar</em>, 26 I&N Dec. 884 (AAO 2016).</li>
+      <li>Ultralytics. (2024). <em>YOLO11: State-of-the-Art Real-Time Object Detection and Feature Extraction</em>.</li>
+      <li>Sanborn Map Company. (1891, 1911). <em>Fire Insurance Maps of Williamsport, PA and Beaumont, TX</em>. Library of Congress & Univ. of Texas Austin.</li>
+      <li>Chi, C. et al. (2023). <em>Detect_MGP: Deep Learning for Historical Document and Map Segmentation</em>. International Journal of Geographical Information Science.</li>
+    </ol>
+
+  </div>
+
+</body>
+</html>

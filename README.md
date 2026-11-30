@@ -36,10 +36,12 @@ flowchart TD
 
 ---
 
-## 3. Documentación Técnica y Científica
+## 3. Documentación Técnica y Portafolio NIW
 
 Para conocer a fondo la metodología, decisiones de diseño y fundamentos para auditorías ambientales:
-* [Manuscrito Académico / Preprint NIW](docs/NIW_ACADEMIC_PREPRINT.md) — *Artículo científico formal para la petición de residencia permanente por Interés Nacional.*
+* 📄 **[Preprint Académico Oficial (PDF)](reports/Hazard_Scan_NIW_Academic_Preprint.pdf)** — *Paper científico en PDF maquetado para la petición de visa NIW.*
+* 🏛️ **[Guía de Portafolio de Evidencias para el Abogado](docs/NIW_EXHIBIT_PORTFOLIO_GUIDE.md)** — *Estrategia legal y catálogo de exhibits bajo el precedente Matter of Dhanasar.*
+* [Manuscrito Académico / Preprint NIW (Markdown)](docs/NIW_ACADEMIC_PREPRINT.md) — *Versión textual del artículo científico.*
 * [Reporte de Investigación Técnica (Whitepaper)](docs/TECHNICAL_REPORT.md) — *Documento central de arquitectura, metodología y justificación NIW.*
 * [Informe de Resultados Fase 0 (Spike)](docs/fase0_spike_report.md) — *Pruebas de viabilidad empírica con 20 hojas históricas.*
 * [Guía Formal de Etiquetado](docs/guia_etiquetado.md) — *Estándar de anotación para `tanque_circular` y `rotulo_tanque`.*
