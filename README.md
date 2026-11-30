@@ -1,8 +1,11 @@
 # Hazard-Scan (Proyecto Sanborn)
 
-**Pipeline Automatizado de Visión por Computadora y OCR para la Detección y Geolocalización de Pasivos Ambientales Históricos en Mapas Sanborn (1880–1922)**
+**Pipeline Automatizado de Visión por Computadora y Deep Learning para la Detección y Geolocalización de Pasivos Ambientales Históricos en Mapas Sanborn (1880–1922)**
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/raulcaminero/hazard-scan/blob/main/notebooks/train_colab.ipynb)
 [![Phase 0: Passed](https://img.shields.io/badge/Fase%200%20(Spike)-Passed%20(14%20Hits)-brightgreen)](docs/fase0_spike_report.md)
+[![Phase 1: Dataset](https://img.shields.io/badge/Fase%201%20(Data)-209%20Tiles%20Tiled%20%26%20Labeled-blue)](docs/guia_etiquetado.md)
+[![Phase 2: Baseline 3](https://img.shields.io/badge/Fase%202%20(YOLOv11)-Pipeline%20Ready-blueviolet)](notebooks/train_colab.ipynb)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -20,54 +23,103 @@
 
 ```mermaid
 flowchart TD
-    F0["Fase 0: Spike de Legibilidad\n(20 hojas · 1891)\nSUPERADA"] --> F1["Fase 1: Dataset & Anotación\n(Beaumont, TX · 300 crops)\nEN PROGRESO"]
-    F1 --> F2["Fase 2: Tres Baselines\n(Hough, OCR léxico, YOLOv11/Detect_MGP)"]
-    F2 --> F3["Fase 3: Evaluación Ciega & Preprint\n(Validación cruzada Williamsport · Paper)"]
+    F0["Fase 0: Spike de Legibilidad\n(20 hojas · 1891)\nSUPERADA ✓"] --> F1["Fase 1: Dataset & Anotación\n(209 crops · Split Cero-Leakage)\nCOMPLETADA ✓"]
+    F1 --> F2["Fase 2: Tres Baselines & Métricas\n(Hough, OCR léxico, YOLOv11 en Colab)\nEN ENTRENAMIENTO"]
+    F2 --> F3["Fase 3: Georreferenciación & GIS\n(Píxeles a WGS84 · GeoJSON · Paper NIW)\nPRÓXIMO PASO"]
 ```
 
 * **Fase 0 (Spike de Legibilidad):** **SUPERADA.** Se validó empíricamente con 20 hojas de 1891 que rótulos históricos (`Oil`, `Storage`, `Boiler`, `Water`, `Gas`) son legibles por OCR en 2.94s/hoja. Ver [docs/fase0_spike_report.md](docs/fase0_spike_report.md).
-* **Fase 1 (Dataset y Anotación):** **EN EJECUCIÓN.** Selección de Beaumont, Texas (1904–1911), redacción de la [Guía de Etiquetado](docs/guia_etiquetado.md) y generación del set de calibración de 300 recortes.
-* **Fase 2 (Baselines):** Entrenamiento de 3 enfoques (Geométrico Hough, OCR Semántico, y Detector de Aprendizaje Profundo).
-* **Fase 3 (Generalización):** Evaluación out-of-distribution en hojas no vistas de Williamsport, PA y publicación de métricas reproducibles.
+* **Fase 1 (Dataset y Supervisión Débil):** **COMPLETADA.** Segmentación de 209 tiles ($512 \times 512$), protocolo de etiquetado [docs/guia_etiquetado.md](docs/guia_etiquetado.md), pre-etiquetado automático heurístico y partición por hojas (`train`: 165, `val`: 22, `test`: 22) para evitar fuga de datos (*data leakage*).
+* **Fase 2 (Baselines y Evaluación):** **EN EJECUCIÓN.** Motor de cálculo de métricas ($IoU$, $Precision$, $Recall$, $F_1$, $mAP@50$), suite de pruebas unitarias (`tests/test_eval_metrics.py`), pipeline de entrenamiento YOLOv11 y [Notebook de Google Colab](notebooks/train_colab.ipynb) ejecutable con GPU T4 gratuita.
+* **Fase 3 (Georreferenciación y Publicación):** Conversión de coordenadas de bounding box a coordenadas geográficas reales ($WGS84$ / GeoJSON) para visualización en QGIS y Google Earth.
 
 ---
 
-## 3. Estructura del Proyecto
+## 3. Documentación Técnica y Científica
+
+Para conocer a fondo la metodología, decisiones de diseño y fundamentos para auditorías ambientales:
+* [Reporte de Investigación Técnica (Whitepaper)](docs/TECHNICAL_REPORT.md) — *Documento central de arquitectura, metodología y justificación NIW.*
+* [Informe de Resultados Fase 0 (Spike)](docs/fase0_spike_report.md) — *Pruebas de viabilidad empírica con 20 hojas históricas.*
+* [Guía Formal de Etiquetado](docs/guia_etiquetado.md) — *Estándar de anotación para `tanque_circular` y `rotulo_tanque`.*
+* [Protocolo de Evaluación y Métricas](docs/protocolo_evaluacion_metricas.md) — *Definición matemática de $IoU$, $mAP@50$ y umbrales de aceptación ($F_1 \ge 0.70$).*
+* [Guía de Configuración de Label Studio](docs/label_studio_setup.md) — *Instrucciones para inspección y refinamiento visual.*
+
+---
+
+## 4. Estructura del Repositorio
 
 ```
 hazard-scan/
 ├── data/
-│   ├── annotations/          # Configuraciones Label Studio y etiquetas Ground Truth
-│   ├── samples/              # Hojas de mapas de muestra (excluidas de Git)
-│   └── spike_results/        # Resultados cuantitativos del spike y crops de prueba
+│   ├── annotations/              # Pre-anotaciones YOLO y formato Label Studio
+│   │   ├── auto_labels/          # Etiquetas generadas por supervisión débil
+│   │   ├── label_studio_config.xml
+│   │   └── label_studio_preannotations.json
+│   ├── dataset/                  # Partición estructurada para YOLO (train / val / test)
+│   │   └── dataset.yaml          # Descriptor oficial del dataset
+│   └── spike_results/            # Métricas y evidencia visual de la Fase 0
 ├── docs/
-│   ├── fase0_spike_report.md # Informe de resultados de la Fase 0
-│   └── guia_etiquetado.md    # Estándar y especificación formal de anotación
+│   ├── TECHNICAL_REPORT.md       # Whitepaper científico consolidado (Investigación NIW)
+│   ├── fase0_spike_report.md     # Reporte empírico de legibilidad
+│   ├── guia_etiquetado.md        # Estándar taxonómico de anotación
+│   ├── label_studio_setup.md     # Guía de interfaz gráfica de anotación
+│   └── protocolo_evaluacion_metricas.md # Especificación matemática de métricas
+├── notebooks/
+│   └── train_colab.ipynb         # Notebook de entrenamiento en Google Colab (GPU T4)
 ├── src/
-│   ├── download_archive_sheets.py     # Ingesta de colecciones históricas
-│   ├── fase0_full_evaluation.py       # Pipeline de evaluación de la Fase 0
-│   ├── fase0_spike.py                 # Transformada de Hough + RapidOCR
-│   └── prepare_annotation_dataset.py  # Generador de tiles para etiquetado
-├── requirements.txt          # Dependencias (OpenCV, RapidOCR, NumPy, PyYAML)
+│   ├── auto_labeler.py           # Supervisión débil para generación de pseudo-etiquetas
+│   ├── download_archive_sheets.py# Ingesta automatizada desde Internet Archive
+│   ├── eval_metrics.py           # Motor de evaluación benchmark (IoU, mAP@50, F1)
+│   ├── fase0_full_evaluation.py   # Runner de validación para Fase 0
+│   ├── fase0_spike.py             # Pipeline híbrido Hough + RapidOCR
+│   ├── prepare_annotation_dataset.py # Generador de tiles con solapamiento y filtrado
+│   ├── split_dataset.py          # Particionador por hojas anti-data leakage
+│   └── train_yolo.py             # Script de fine-tuning YOLOv11 y exportación ONNX
+├── tests/
+│   └── test_eval_metrics.py      # Suite de pruebas unitarias automatizadas (6 tests)
+├── requirements.txt              # Dependencias de Python
 └── README.md
 ```
 
 ---
 
-## 4. Instalación y Uso Rápido
+## 5. Instalación y Uso Rápido
+
+### Requisitos Previos
+* Python 3.10 o superior (recomendado 3.12).
+* Git.
 
 ```bash
 # 1. Clonar el repositorio
 git clone https://github.com/raulcaminero/hazard-scan.git
 cd hazard-scan
 
-# 2. Configurar entorno virtual
+# 2. Crear y activar entorno virtual
 python -m venv .venv
 source .venv/Scripts/activate  # En Windows: .venv\Scripts\activate
 
 # 3. Instalar dependencias
 pip install -r requirements.txt
 
-# 4. Ejecutar evaluación de legibilidad
-python src/fase0_full_evaluation.py
+# 4. Correr la suite de pruebas unitarias de métricas
+pytest tests/
 ```
+
+---
+
+## 6. Entrenamiento en la Nube (Google Colab)
+
+El entrenamiento de la red neuronal de visión artificial está optimizado para ejecutarse en la nube sin costo alguno:
+
+1. Abre el notebook directamente haciendo clic en el badge: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/raulcaminero/hazard-scan/blob/main/notebooks/train_colab.ipynb)
+2. En el menú de Colab, ve a **Entorno de ejecución ➔ Cambiar tipo de entorno ➔ Acelerador de hardware: T4 GPU**.
+3. Presiona **Entorno de ejecución ➔ Ejecutar todo**.
+4. Al finalizar (aprox. 5-8 minutos), se descargarán automáticamente los modelos entrenados:
+   * `best.pt`: Pesos nativos de PyTorch.
+   * `best.onnx`: Formato universal de alta velocidad para inferencia en CPU/producción.
+
+---
+
+## 7. Licencia y Créditos
+
+Este proyecto es desarrollado por **Raul Caminero** como iniciativa de investigación independiente y de código abierto bajo la licencia [MIT](LICENSE).
