@@ -37,6 +37,30 @@ def partition_dataset(
     image_files = sorted(list(images_dir.glob("*.jpg")) + list(images_dir.glob("*.png")))
     logger.info("Found %d total image crops in %s", len(image_files), images_dir)
 
+    # If dataset already partitioned and raw_crops empty, preserve existing partition
+    existing_train_imgs = list((output_dir / "images" / "train").glob("*.jpg"))
+    if len(image_files) == 0 and len(existing_train_imgs) > 0:
+        counts = {
+            "train": len(list((output_dir / "images" / "train").glob("*.jpg"))),
+            "val": len(list((output_dir / "images" / "val").glob("*.jpg"))),
+            "test": len(list((output_dir / "images" / "test").glob("*.jpg"))),
+        }
+        logger.info("Dataset already partitioned and present in %s: %s", output_dir, counts)
+        # Ensure yaml exists
+        yaml_content = f"""# Hazard-Scan (Proyecto Sanborn) Dataset Configuration
+path: {output_dir.resolve().as_posix()}
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: tanque_circular
+  1: rotulo_tanque
+"""
+        yaml_path = output_dir / "dataset.yaml"
+        yaml_path.write_text(yaml_content, encoding="utf-8")
+        return counts
+
     # Group crops by parent sheet to avoid data leakage across splits
     sheets: Dict[str, List[Path]] = {}
     for img_p in image_files:

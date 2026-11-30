@@ -58,6 +58,7 @@ def train_yolo(
         device=device,
         project=str(project_dir),
         name=name,
+        exist_ok=True,
         # Augmentations
         degrees=20.0,       # Historical maps can have text and tanks at various orientations
         fliplr=0.5,         # Horizontal flips
