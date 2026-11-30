@@ -49,6 +49,20 @@ def train_yolo(
         epochs, imgsz, batch_size, data_yaml
     )
 
+    import torch
+
+    # Device auto-detection
+    if device in ["0", "cuda", "gpu"] and not torch.cuda.is_available():
+        logger.warning(
+            "CUDA device=%s requested, but CUDA is not available. Falling back to CPU.",
+            device,
+        )
+        device = "cpu"
+    elif not device or device == "auto":
+        device = "0" if torch.cuda.is_available() else "cpu"
+
+    logger.info("Using device: %s (CUDA available: %s)", device, torch.cuda.is_available())
+
     # Train with augmentations calibrated for historical map sheets
     results = model.train(
         data=str(data_yaml),
