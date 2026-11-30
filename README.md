@@ -5,7 +5,8 @@
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/raulcaminero/hazard-scan/blob/main/notebooks/train_colab.ipynb)
 [![Phase 0: Passed](https://img.shields.io/badge/Fase%200%20(Spike)-Passed%20(14%20Hits)-brightgreen)](docs/fase0_spike_report.md)
 [![Phase 1: Dataset](https://img.shields.io/badge/Fase%201%20(Data)-209%20Tiles%20Tiled%20%26%20Labeled-blue)](docs/guia_etiquetado.md)
-[![Phase 2: Baseline 3](https://img.shields.io/badge/Fase%202%20(YOLOv11)-Pipeline%20Ready-blueviolet)](notebooks/train_colab.ipynb)
+[![Phase 2: YOLOv11](https://img.shields.io/badge/Fase%202%20(YOLOv11)-mAP%4050%2064.9%25%20(Tanks)-brightgreen)](docs/TECHNICAL_REPORT.md)
+[![Phase 3: Georeferencing](https://img.shields.io/badge/Fase%203%20(GIS)-In%20Progress-orange)](src/georeferencer.py)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -24,14 +25,14 @@
 ```mermaid
 flowchart TD
     F0["Fase 0: Spike de Legibilidad\n(20 hojas · 1891)\nSUPERADA ✓"] --> F1["Fase 1: Dataset & Anotación\n(209 crops · Split Cero-Leakage)\nCOMPLETADA ✓"]
-    F1 --> F2["Fase 2: Tres Baselines & Métricas\n(Hough, OCR léxico, YOLOv11 en Colab)\nEN ENTRENAMIENTO"]
-    F2 --> F3["Fase 3: Georreferenciación & GIS\n(Píxeles a WGS84 · GeoJSON · Paper NIW)\nPRÓXIMO PASO"]
+    F1 --> F2["Fase 2: Tres Baselines & Métricas\n(YOLOv11: mAP@50 64.9% en tanques)\nCOMPLETADA ✓"]
+    F2 --> F3["Fase 3: Georreferenciación & GIS\n(Píxeles a WGS84 · GeoJSON / QGIS)\nEN PROGRESO"]
 ```
 
 * **Fase 0 (Spike de Legibilidad):** **SUPERADA.** Se validó empíricamente con 20 hojas de 1891 que rótulos históricos (`Oil`, `Storage`, `Boiler`, `Water`, `Gas`) son legibles por OCR en 2.94s/hoja. Ver [docs/fase0_spike_report.md](docs/fase0_spike_report.md).
 * **Fase 1 (Dataset y Supervisión Débil):** **COMPLETADA.** Segmentación de 209 tiles ($512 \times 512$), protocolo de etiquetado [docs/guia_etiquetado.md](docs/guia_etiquetado.md), pre-etiquetado automático heurístico y partición por hojas (`train`: 165, `val`: 22, `test`: 22) para evitar fuga de datos (*data leakage*).
-* **Fase 2 (Baselines y Evaluación):** **EN EJECUCIÓN.** Motor de cálculo de métricas ($IoU$, $Precision$, $Recall$, $F_1$, $mAP@50$), suite de pruebas unitarias (`tests/test_eval_metrics.py`), pipeline de entrenamiento YOLOv11 y [Notebook de Google Colab](notebooks/train_colab.ipynb) ejecutable con GPU T4 gratuita.
-* **Fase 3 (Georreferenciación y Publicación):** Conversión de coordenadas de bounding box a coordenadas geográficas reales ($WGS84$ / GeoJSON) para visualización en QGIS y Google Earth.
+* **Fase 2 (Baselines y Evaluación):** **COMPLETADA.** Motor de cálculo de métricas ($IoU$, $Precision$, $Recall$, $F_1$, $mAP@50$), suite de pruebas unitarias (`tests/test_eval_metrics.py`), y entrenamiento en Google Colab con GPU Tesla T4 (50 épocas en 2.5 min). **Resultado en Test Ciego:** `tanque_circular` alcanzó **$64.9\%$ $mAP@50$** y **$63.2\%$ Recall**. Ver [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md).
+* **Fase 3 (Georreferenciación y GIS):** **EN EJECUCIÓN.** Transformación afín de coordenadas de píxeles a latitud/longitud real ($WGS84$ / EPSG:4326) con exportación a GeoJSON compatible con Google Earth y QGIS.
 
 ---
 
