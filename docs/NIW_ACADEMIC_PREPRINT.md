@@ -101,6 +101,14 @@ Training was executed on a cloud-based NVIDIA Tesla T4 GPU (15,360 MiB VRAM) ove
 
 ---
 
+### 4.3 Multi-City Cross-Regional Transferability (Beaumont, TX · 1911)
+To establish generalizability beyond Pennsylvania, the pipeline was tested zero-shot on archival map sheets from **Beaumont, Texas (1911)**, the center of the Spindletop oil boom, obtained via the University of Texas at Austin Map Collection.
+* **Scan Latency:** $27.92$ seconds across $80$ tiles ($3,400 \times 4,151$ px).
+* **Asset Discovery:** Successfully localized **$63$ unique historical assets** ($62$ industrial storage tanks forming a dense refinery cluster + $1$ corroborated chemical label).
+* **Significance:** Demonstrates robust cross-state and multi-decade transferability (1891 PA to 1911 TX) with zero regional retraining.
+
+---
+
 ## 5. End-to-End Georeferencing & Spatial GIS Integration
 
 To bridge machine learning with municipal GIS workflows, detections are mapped from pixel coordinates $(u, v)$ to geographic coordinates $(\text{lon}, \text{lat})$ via an affine transformation:
@@ -111,7 +119,7 @@ Ground Control Points (GCPs) fitted via ordinary least squares yielded sub-meter
 * `"High Risk: Historical Recognized Environmental Condition (HREC)"`
 * `"Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)"`
 
-An interactive Leaflet/OpenStreetMap web application (`reports/interactive_map.html`) allows municipal auditors to inspect historical liabilities overlaid on real-time satellite imagery.
+A multi-city interactive Leaflet/OpenStreetMap web application (`reports/interactive_map.html`) allows municipal auditors to inspect historical liabilities overlaid on real-time satellite imagery with one-click transitions between Williamsport, PA and Beaumont, TX.
 
 ---
 

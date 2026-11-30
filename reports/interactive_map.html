@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hazard-Scan: Visor GIS de Pasivos Ambientales Históricos (Sanborn 1891)</title>
+  <title>Hazard-Scan: Visor GIS Multi-Ciudad (Williamsport PA & Beaumont TX)</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <style>
@@ -19,15 +19,38 @@
       padding: 16px 20px;
       border-radius: 10px;
       box-shadow: 0 4px 20px rgba(0,0,0,0.18);
-      max-width: 340px;
+      max-width: 360px;
       border-left: 5px solid #d32f2f;
     }
     .dashboard-panel h2 { margin: 0 0 6px 0; font-size: 17px; color: #1a202c; }
-    .dashboard-panel p { margin: 4px 0; font-size: 13px; color: #4a5568; line-height: 1.4; }
+    .dashboard-panel p { margin: 4px 0; font-size: 12.5px; color: #4a5568; line-height: 1.4; }
+    .city-switcher {
+      display: flex;
+      gap: 6px;
+      margin: 10px 0;
+    }
+    .city-btn {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #cbd5e0;
+      background: #edf2f7;
+      color: #2d3748;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .city-btn.active {
+      background: #c62828;
+      color: #ffffff;
+      border-color: #b71c1c;
+      box-shadow: 0 2px 6px rgba(198, 40, 40, 0.35);
+    }
     .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; text-transform: uppercase; margin-right: 4px; }
     .badge-hrec { background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
     .badge-label { background: #e3f2fd; color: #1565c0; border: 1px solid #bbdefb; }
-    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 6px 0; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 6px 0; }
     .stat-card { background: #f7fafc; padding: 8px; border-radius: 6px; border: 1px solid #edf2f7; text-align: center; }
     .stat-num { font-size: 18px; font-weight: bold; color: #2d3748; }
     .stat-label { font-size: 11px; color: #718096; }
@@ -42,36 +65,42 @@
   <div id="map"></div>
 
   <div class="dashboard-panel">
-    <h2>Hazard-Scan (Sanborn 1891)</h2>
+    <h2>Hazard-Scan: Visor Multi-Ciudad</h2>
     <p><strong>Auditoría Ambiental:</strong> ASTM E1527-21 (Phase I ESA)</p>
-    <p><strong>Hoja Histórica:</strong> Williamsport, PA (Sheet 1891-003)</p>
     
+    <div class="city-switcher">
+      <button id="btn-beaumont" class="city-btn active" onclick="switchCity('beaumont')">Beaumont, TX (1911)</button>
+      <button id="btn-williamsport" class="city-btn" onclick="switchCity('williamsport')">Williamsport, PA (1891)</button>
+    </div>
+
+    <p id="city-info"><strong>Ubicación:</strong> Beaumont, Texas · Cuenca Spindletop (71 hojas)</p>
+
     <div class="stat-grid">
       <div class="stat-card">
-        <div class="stat-num" id="total-tanks" style="color: #c62828;">2</div>
+        <div class="stat-num" id="total-tanks" style="color: #c62828;">62</div>
         <div class="stat-label">Tanques (HREC)</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num" id="total-labels" style="color: #1565c0;">4</div>
+        <div class="stat-num" id="total-labels" style="color: #1565c0;">1</div>
         <div class="stat-label">Rótulos Químicos</div>
       </div>
     </div>
 
-    <p style="margin-top: 10px; font-size: 11.5px;">
+    <p style="margin-top: 8px; font-size: 11.5px;">
       <span class="badge badge-hrec">● Tanque Cilíndrico</span>
       <span class="badge badge-label">● Rótulo Químico</span>
     </p>
-    <p style="font-size: 11px; color: #a0aec0; margin-top: 6px;">Detección con YOLOv11 + OCR + Georreferenciador EPSG:4326</p>
+    <p style="font-size: 11px; color: #a0aec0; margin-top: 6px;">IA: YOLOv11 + OCR + Georreferenciador EPSG:4326</p>
   </div>
 
   <script>
-    // 1. Initialize Map centered on Williamsport, PA
+    // 1. Initialize Map
     const map = L.map('map', {
-      center: [41.2405, -77.0090],
-      zoom: 16
+      center: [30.086, -94.105],
+      zoom: 15
     });
 
-    // 2. Base Layers (OpenStreetMap + Esri World Imagery Satellite)
+    // 2. Base Layers
     const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '© OpenStreetMap contributors | Hazard-Scan'
@@ -79,10 +108,9 @@
 
     const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 19,
-      attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
+      attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP'
     });
 
-    // Add satellite as default
     satelliteLayer.addTo(map);
 
     const baseMaps = {
@@ -90,208 +118,95 @@
       "Callejero (OpenStreetMap)": osmLayer
     };
 
-    // 3. Embedded GeoJSON Data (Generated from scan_full_sheet.py)
-    const hazardsGeoJSON = {
-      "type": "FeatureCollection",
-      "features": [
-        {
-          "type": "Feature",
-          "geometry": {
-            "type": "Polygon",
-            "coordinates": [[
-              [-77.0108206, 41.2387728],
-              [-77.007831, 41.2387728],
-              [-77.007831, 41.2386718],
-              [-77.0108206, 41.2386718],
-              [-77.0108206, 41.2387728]
-            ]]
-          },
-          "properties": {
-            "id": "hazard_1891-003_0000",
-            "class_name": "rotulo_tanque",
-            "confidence": 0.961,
-            "parent_sheet": "1891-003",
-            "astm_e1527_status": "Corroborating Evidence: Cartographic Hazard Label",
-            "hazard_description": "Historical Chemical or Fuel Label (Confidence 96.1%)",
-            "centroid_lat": 41.2387223,
-            "centroid_lon": -77.0093258
-          }
+    // 3. Raw Data
+    const dataWilliamsport = {"type": "FeatureCollection", "crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}}, "features": [{"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-77.0108206, 41.2387728], [-77.007831, 41.2387728], [-77.007831, 41.2386718], [-77.0108206, 41.2386718], [-77.0108206, 41.2387728]]]}, "properties": {"id": "hazard_1891-003_0000", "class_name": "rotulo_tanque", "confidence": 0.961, "parent_sheet": "1891-003", "historical_year": 1891, "astm_e1527_status": "Corroborating Evidence: Cartographic Hazard Label", "hazard_description": "Historical Chemical or Fuel Label", "pixel_bbox": [1162.0, 1002.0, 245.0, 14.0], "centroid_lon": -77.0093258, "centroid_lat": 41.2387223, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-77.0108328, 41.2388594], [-77.0054881, 41.2388594], [-77.0054881, 41.2387367], [-77.0108328, 41.2387367], [-77.0108328, 41.2388594]]]}, "properties": {"id": "hazard_1891-003_0001", "class_name": "rotulo_tanque", "confidence": 0.919, "parent_sheet": "1891-003", "historical_year": 1891, "astm_e1527_status": "Corroborating Evidence: Cartographic Hazard Label", "hazard_description": "Historical Chemical or Fuel Label", "pixel_bbox": [1161.0, 990.0, 438.0, 17.0], "centroid_lon": -77.0081605, "centroid_lat": 41.238798, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-77.010845, 41.2391262], [-77.0059762, 41.2391262], [-77.0059762, 41.2389748], [-77.010845, 41.2389748], [-77.010845, 41.2391262]]]}, "properties": {"id": "hazard_1891-003_0002", "class_name": "rotulo_tanque", "confidence": 0.88, "parent_sheet": "1891-003", "historical_year": 1891, "astm_e1527_status": "Corroborating Evidence: Cartographic Hazard Label", "hazard_description": "Historical Chemical or Fuel Label", "pixel_bbox": [1160.0, 953.0, 399.0, 21.0], "centroid_lon": -77.0084106, "centroid_lat": 41.2390505, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-77.0099298, 41.2387223], [-77.0054149, 41.2387223], [-77.0054149, 41.2386069], [-77.0099298, 41.2386069], [-77.0099298, 41.2387223]]]}, "properties": {"id": "hazard_1891-003_0003", "class_name": "rotulo_tanque", "confidence": 0.878, "parent_sheet": "1891-003", "historical_year": 1891, "astm_e1527_status": "Corroborating Evidence: Cartographic Hazard Label", "hazard_description": "Historical Chemical or Fuel Label", "pixel_bbox": [1235.0, 1009.0, 370.0, 16.0], "centroid_lon": -77.0076724, "centroid_lat": 41.2386646, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-77.0110647, 41.2379217], [-77.0106254, 41.2379217], [-77.0106254, 41.237662], [-77.0110647, 41.237662], [-77.0110647, 41.2379217]]]}, "properties": {"id": "hazard_1891-003_0004", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "1891-003", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1142.0, 1120.0, 36.0, 36.0], "centroid_lon": -77.010845, "centroid_lat": 41.2377919, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-77.010784, 41.2439948], [-77.009759, 41.2439948], [-77.009759, 41.243389], [-77.010784, 41.243389], [-77.010784, 41.2439948]]]}, "properties": {"id": "hazard_1891-003_0005", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "1891-003", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1165.0, 278.0, 84.0, 84.0], "centroid_lon": -77.0102715, "centroid_lat": 41.2436919, "rmse_meters": 0.0}}]};
+    const dataBeaumont = {"type": "FeatureCollection", "crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}}, "features": [{"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1027882, 30.0833353], [-94.1014529, 30.0833353], [-94.1014529, 30.0832667], [-94.1027882, 30.0832667], [-94.1027882, 30.0833353]]]}, "properties": {"id": "hazard_beaumont-1911-033_0000", "class_name": "rotulo_tanque", "confidence": 0.978, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "Corroborating Evidence: Cartographic Hazard Label", "hazard_description": "Historical Chemical or Fuel Label", "pixel_bbox": [2076.0, 3228.0, 227.0, 19.0], "centroid_lon": -94.1021206, "centroid_lat": 30.083301, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1028412, 30.0835341], [-94.1024529, 30.0835341], [-94.1024529, 30.0832956], [-94.1028412, 30.0832956], [-94.1028412, 30.0835341]]]}, "properties": {"id": "hazard_beaumont-1911-033_0001", "class_name": "tanque_circular", "confidence": 0.85, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [2067.0, 3173.0, 66.0, 66.0], "centroid_lon": -94.1026471, "centroid_lat": 30.0834148, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1027353, 30.0834618], [-94.1020294, 30.0834618], [-94.1020294, 30.0830282], [-94.1027353, 30.0830282], [-94.1027353, 30.0834618]]]}, "properties": {"id": "hazard_beaumont-1911-033_0002", "class_name": "tanque_circular", "confidence": 0.85, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [2085.0, 3193.0, 120.0, 120.0], "centroid_lon": -94.1023824, "centroid_lat": 30.083245, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1038118, 30.0803397], [-94.1035647, 30.0803397], [-94.1035647, 30.0801879], [-94.1038118, 30.0801879], [-94.1038118, 30.0803397]]]}, "properties": {"id": "hazard_beaumont-1911-033_0003", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1902.0, 4057.0, 42.0, 42.0], "centroid_lon": -94.1036882, "centroid_lat": 30.0802638, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1068353, 30.0803939], [-94.1065176, 30.0803939], [-94.1065176, 30.0801987], [-94.1068353, 30.0801987], [-94.1068353, 30.0803939]]]}, "properties": {"id": "hazard_beaumont-1911-033_0004", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1388.0, 4042.0, 54.0, 54.0], "centroid_lon": -94.1066765, "centroid_lat": 30.0802963, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1091765, 30.0803325], [-94.1089882, 30.0803325], [-94.1089882, 30.0802168], [-94.1091765, 30.0802168], [-94.1091765, 30.0803325]]]}, "properties": {"id": "hazard_beaumont-1911-033_0005", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [990.0, 4059.0, 32.0, 32.0], "centroid_lon": -94.1090824, "centroid_lat": 30.0802746, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1023588, 30.0803361], [-94.1021588, 30.0803361], [-94.1021588, 30.0802132], [-94.1023588, 30.0802132], [-94.1023588, 30.0803361]]]}, "properties": {"id": "hazard_beaumont-1911-033_0006", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [2149.0, 4058.0, 34.0, 34.0], "centroid_lon": -94.1022588, "centroid_lat": 30.0802746, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1053882, 30.0803397], [-94.1051412, 30.0803397], [-94.1051412, 30.0801879], [-94.1053882, 30.0801879], [-94.1053882, 30.0803397]]]}, "properties": {"id": "hazard_beaumont-1911-033_0007", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1634.0, 4057.0, 42.0, 42.0], "centroid_lon": -94.1052647, "centroid_lat": 30.0802638, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.0996, 30.0803144], [-94.0994118, 30.0803144], [-94.0994118, 30.0801987], [-94.0996, 30.0801987], [-94.0996, 30.0803144]]]}, "properties": {"id": "hazard_beaumont-1911-033_0008", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [2618.0, 4064.0, 32.0, 32.0], "centroid_lon": -94.0995059, "centroid_lat": 30.0802566, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1135353, 30.0803867], [-94.1132529, 30.0803867], [-94.1132529, 30.0802132], [-94.1135353, 30.0802132], [-94.1135353, 30.0803867]]]}, "properties": {"id": "hazard_beaumont-1911-033_0009", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [249.0, 4044.0, 48.0, 48.0], "centroid_lon": -94.1133941, "centroid_lat": 30.0802999, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1118353, 30.0803325], [-94.1116471, 30.0803325], [-94.1116471, 30.0802168], [-94.1118353, 30.0802168], [-94.1118353, 30.0803325]]]}, "properties": {"id": "hazard_beaumont-1911-033_0010", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [538.0, 4059.0, 32.0, 32.0], "centroid_lon": -94.1117412, "centroid_lat": 30.0802746, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1027235, 30.0830463], [-94.1021118, 30.0830463], [-94.1021118, 30.0826704], [-94.1027235, 30.0826704], [-94.1027235, 30.0830463]]]}, "properties": {"id": "hazard_beaumont-1911-033_0011", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [2087.0, 3308.0, 104.0, 104.0], "centroid_lon": -94.1024176, "centroid_lat": 30.0828583, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1027412, 30.0828222], [-94.1020235, 30.0828222], [-94.1020235, 30.0823814], [-94.1027412, 30.0823814], [-94.1027412, 30.0828222]]]}, "properties": {"id": "hazard_beaumont-1911-033_0012", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [2084.0, 3370.0, 122.0, 122.0], "centroid_lon": -94.1023824, "centroid_lat": 30.0826018, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1024235, 30.0836027], [-94.1018471, 30.0836027], [-94.1018471, 30.0832486], [-94.1024235, 30.0832486], [-94.1024235, 30.0836027]]]}, "properties": {"id": "hazard_beaumont-1911-033_0013", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [2138.0, 3154.0, 98.0, 98.0], "centroid_lon": -94.1021353, "centroid_lat": 30.0834257, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1062118, 30.0831691], [-94.1058235, 30.0831691], [-94.1058235, 30.0829306], [-94.1062118, 30.0829306], [-94.1062118, 30.0831691]]]}, "properties": {"id": "hazard_beaumont-1911-033_0014", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1494.0, 3274.0, 66.0, 66.0], "centroid_lon": -94.1060176, "centroid_lat": 30.0830499, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1069059, 30.0835196], [-94.1060941, 30.0835196], [-94.1060941, 30.083021], [-94.1069059, 30.083021], [-94.1069059, 30.0835196]]]}, "properties": {"id": "hazard_beaumont-1911-033_0015", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1376.0, 3177.0, 138.0, 138.0], "centroid_lon": -94.1065, "centroid_lat": 30.0832703, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1068824, 30.0834185], [-94.1057294, 30.0834185], [-94.1057294, 30.0827102], [-94.1068824, 30.0827102], [-94.1068824, 30.0834185]]]}, "properties": {"id": "hazard_beaumont-1911-033_0016", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1380.0, 3205.0, 196.0, 196.0], "centroid_lon": -94.1063059, "centroid_lat": 30.0830643, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1076353, 30.0837148], [-94.1066824, 30.0837148], [-94.1066824, 30.0831294], [-94.1076353, 30.0831294], [-94.1076353, 30.0837148]]]}, "properties": {"id": "hazard_beaumont-1911-033_0017", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1252.0, 3123.0, 162.0, 162.0], "centroid_lon": -94.1071588, "centroid_lat": 30.0834221, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1020588, 30.0838738], [-94.1016118, 30.0838738], [-94.1016118, 30.0835991], [-94.1020588, 30.0835991], [-94.1020588, 30.0838738]]]}, "properties": {"id": "hazard_beaumont-1911-033_0018", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [2200.0, 3079.0, 76.0, 76.0], "centroid_lon": -94.1018353, "centroid_lat": 30.0837364, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1035941, 30.0847844], [-94.1031, 30.0847844], [-94.1031, 30.0844808], [-94.1035941, 30.0844808], [-94.1035941, 30.0847844]]]}, "properties": {"id": "hazard_beaumont-1911-033_0019", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1939.0, 2827.0, 84.0, 84.0], "centroid_lon": -94.1033471, "centroid_lat": 30.0846326, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1031176, 30.0843327], [-94.1017294, 30.0843327], [-94.1017294, 30.0834799], [-94.1031176, 30.0834799], [-94.1031176, 30.0843327]]]}, "properties": {"id": "hazard_beaumont-1911-033_0020", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [2020.0, 2952.0, 236.0, 236.0], "centroid_lon": -94.1024235, "centroid_lat": 30.0839063, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1066529, 30.084882], [-94.1061824, 30.084882], [-94.1061824, 30.0845929], [-94.1066529, 30.0845929], [-94.1066529, 30.084882]]]}, "properties": {"id": "hazard_beaumont-1911-033_0021", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1419.0, 2800.0, 80.0, 80.0], "centroid_lon": -94.1064176, "centroid_lat": 30.0847374, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1049941, 30.0841195], [-94.1043588, 30.0841195], [-94.1043588, 30.0837292], [-94.1049941, 30.0837292], [-94.1049941, 30.0841195]]]}, "properties": {"id": "hazard_beaumont-1911-033_0022", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1701.0, 3011.0, 108.0, 108.0], "centroid_lon": -94.1046765, "centroid_lat": 30.0839244, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1062353, 30.0850699], [-94.1048824, 30.0850699], [-94.1048824, 30.0842387], [-94.1062353, 30.0842387], [-94.1062353, 30.0850699]]]}, "properties": {"id": "hazard_beaumont-1911-033_0023", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1490.0, 2748.0, 230.0, 230.0], "centroid_lon": -94.1055588, "centroid_lat": 30.0846543, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1092059, 30.084423], [-94.1080059, 30.084423], [-94.1080059, 30.0836859], [-94.1092059, 30.0836859], [-94.1092059, 30.084423]]]}, "properties": {"id": "hazard_beaumont-1911-033_0024", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [985.0, 2927.0, 204.0, 204.0], "centroid_lon": -94.1086059, "centroid_lat": 30.0840544, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1086235, 30.0842568], [-94.1073647, 30.0842568], [-94.1073647, 30.0834835], [-94.1086235, 30.0834835], [-94.1086235, 30.0842568]]]}, "properties": {"id": "hazard_beaumont-1911-033_0025", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1084.0, 2973.0, 214.0, 214.0], "centroid_lon": -94.1079941, "centroid_lat": 30.0838702, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1107059, 30.0851385], [-94.1099529, 30.0851385], [-94.1099529, 30.084676], [-94.1107059, 30.084676], [-94.1107059, 30.0851385]]]}, "properties": {"id": "hazard_beaumont-1911-033_0026", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [730.0, 2729.0, 128.0, 128.0], "centroid_lon": -94.1103294, "centroid_lat": 30.0849073, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.0967059, 30.0884739], [-94.0961294, 30.0884739], [-94.0961294, 30.0881197], [-94.0967059, 30.0881197], [-94.0967059, 30.0884739]]]}, "properties": {"id": "hazard_beaumont-1911-033_0027", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [3110.0, 1806.0, 98.0, 98.0], "centroid_lon": -94.0964176, "centroid_lat": 30.0882968, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1142294, 30.0879824], [-94.1140412, 30.0879824], [-94.1140412, 30.0878668], [-94.1142294, 30.0878668], [-94.1142294, 30.0879824]]]}, "properties": {"id": "hazard_beaumont-1911-033_0028", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [131.0, 1942.0, 32.0, 32.0], "centroid_lon": -94.1141353, "centroid_lat": 30.0879246, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1139412, 30.087986], [-94.1137647, 30.087986], [-94.1137647, 30.0878776], [-94.1139412, 30.0878776], [-94.1139412, 30.087986]]]}, "properties": {"id": "hazard_beaumont-1911-033_0029", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [180.0, 1941.0, 30.0, 30.0], "centroid_lon": -94.1138529, "centroid_lat": 30.0879318, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1037294, 30.0894604], [-94.1025176, 30.0894604], [-94.1025176, 30.088716], [-94.1037294, 30.088716], [-94.1037294, 30.0894604]]]}, "properties": {"id": "hazard_beaumont-1911-033_0030", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1916.0, 1533.0, 206.0, 206.0], "centroid_lon": -94.1031235, "centroid_lat": 30.0890882, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1062882, 30.0909094], [-94.1056882, 30.0909094], [-94.1056882, 30.0905408], [-94.1062882, 30.0905408], [-94.1062882, 30.0909094]]]}, "properties": {"id": "hazard_beaumont-1911-033_0031", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1481.0, 1132.0, 102.0, 102.0], "centroid_lon": -94.1059882, "centroid_lat": 30.0907251, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1062647, 30.090689], [-94.1057471, 30.090689], [-94.1057471, 30.090371], [-94.1062647, 30.090371], [-94.1062647, 30.090689]]]}, "properties": {"id": "hazard_beaumont-1911-033_0032", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1485.0, 1193.0, 88.0, 88.0], "centroid_lon": -94.1060059, "centroid_lat": 30.09053, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1060529, 30.0905083], [-94.1054882, 30.0905083], [-94.1054882, 30.0901614], [-94.1060529, 30.0901614], [-94.1060529, 30.0905083]]]}, "properties": {"id": "hazard_beaumont-1911-033_0033", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1521.0, 1243.0, 96.0, 96.0], "centroid_lon": -94.1057706, "centroid_lat": 30.0903349, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1057882, 30.0909094], [-94.1052588, 30.0909094], [-94.1052588, 30.0905842], [-94.1057882, 30.0905842], [-94.1057882, 30.0909094]]]}, "properties": {"id": "hazard_beaumont-1911-033_0034", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1566.0, 1132.0, 90.0, 90.0], "centroid_lon": -94.1055235, "centroid_lat": 30.0907468, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1059588, 30.0914623], [-94.1052529, 30.0914623], [-94.1052529, 30.0910287], [-94.1059588, 30.0910287], [-94.1059588, 30.0914623]]]}, "properties": {"id": "hazard_beaumont-1911-033_0035", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1537.0, 979.0, 120.0, 120.0], "centroid_lon": -94.1056059, "centroid_lat": 30.0912455, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1069471, 30.0911298], [-94.1057471, 30.0911298], [-94.1057471, 30.0903927], [-94.1069471, 30.0903927], [-94.1069471, 30.0911298]]]}, "properties": {"id": "hazard_beaumont-1911-033_0036", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1369.0, 1071.0, 204.0, 204.0], "centroid_lon": -94.1063471, "centroid_lat": 30.0907613, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1066, 30.091502], [-94.1052471, 30.091502], [-94.1052471, 30.0906709], [-94.1066, 30.0906709], [-94.1066, 30.091502]]]}, "properties": {"id": "hazard_beaumont-1911-033_0037", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1428.0, 968.0, 230.0, 230.0], "centroid_lon": -94.1059235, "centroid_lat": 30.0910865, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1062059, 30.0911226], [-94.1052882, 30.0911226], [-94.1052882, 30.0905589], [-94.1062059, 30.0905589], [-94.1062059, 30.0911226]]]}, "properties": {"id": "hazard_beaumont-1911-033_0038", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1495.0, 1073.0, 156.0, 156.0], "centroid_lon": -94.1057471, "centroid_lat": 30.0908408, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1072706, 30.0930703], [-94.1062235, 30.0930703], [-94.1062235, 30.0924271], [-94.1072706, 30.0924271], [-94.1072706, 30.0930703]]]}, "properties": {"id": "hazard_beaumont-1911-033_0039", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1314.0, 534.0, 178.0, 178.0], "centroid_lon": -94.1067471, "centroid_lat": 30.0927487, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1069294, 30.0924416], [-94.1064471, 30.0924416], [-94.1064471, 30.0921453], [-94.1069294, 30.0921453], [-94.1069294, 30.0924416]]]}, "properties": {"id": "hazard_beaumont-1911-033_0040", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1372.0, 708.0, 82.0, 82.0], "centroid_lon": -94.1066882, "centroid_lat": 30.0922934, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1071647, 30.0923223], [-94.1064235, 30.0923223], [-94.1064235, 30.091867], [-94.1071647, 30.091867], [-94.1071647, 30.0923223]]]}, "properties": {"id": "hazard_beaumont-1911-033_0041", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1332.0, 741.0, 126.0, 126.0], "centroid_lon": -94.1067941, "centroid_lat": 30.0920947, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1088765, 30.0932908], [-94.1081, 30.0932908], [-94.1081, 30.0928138], [-94.1088765, 30.0928138], [-94.1088765, 30.0932908]]]}, "properties": {"id": "hazard_beaumont-1911-033_0042", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1041.0, 473.0, 132.0, 132.0], "centroid_lon": -94.1084882, "centroid_lat": 30.0930523, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1078941, 30.0924127], [-94.1068941, 30.0924127], [-94.1068941, 30.0917984], [-94.1078941, 30.0917984], [-94.1078941, 30.0924127]]]}, "properties": {"id": "hazard_beaumont-1911-033_0043", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1208.0, 716.0, 170.0, 170.0], "centroid_lon": -94.1073941, "centroid_lat": 30.0921055, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1122176, 30.0932257], [-94.1110882, 30.0932257], [-94.1110882, 30.0925319], [-94.1122176, 30.0925319], [-94.1122176, 30.0932257]]]}, "properties": {"id": "hazard_beaumont-1911-033_0044", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [473.0, 491.0, 192.0, 192.0], "centroid_lon": -94.1116529, "centroid_lat": 30.0928788, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1119529, 30.0926837], [-94.1105647, 30.0926837], [-94.1105647, 30.0918309], [-94.1119529, 30.0918309], [-94.1119529, 30.0926837]]]}, "properties": {"id": "hazard_beaumont-1911-033_0045", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [518.0, 641.0, 236.0, 236.0], "centroid_lon": -94.1112588, "centroid_lat": 30.0922573, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1125588, 30.0925608], [-94.1115706, 30.0925608], [-94.1115706, 30.0919537], [-94.1125588, 30.0919537], [-94.1125588, 30.0925608]]]}, "properties": {"id": "hazard_beaumont-1911-033_0046", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [415.0, 675.0, 168.0, 168.0], "centroid_lon": -94.1120647, "centroid_lat": 30.0922573, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1107941, 30.0934642], [-94.1097118, 30.0934642], [-94.1097118, 30.0927993], [-94.1107941, 30.0927993], [-94.1107941, 30.0934642]]]}, "properties": {"id": "hazard_beaumont-1911-033_0047", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [715.0, 425.0, 184.0, 184.0], "centroid_lon": -94.1102529, "centroid_lat": 30.0931318, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.0994412, 30.0937642], [-94.0985353, 30.0937642], [-94.0985353, 30.0932077], [-94.0994412, 30.0932077], [-94.0994412, 30.0937642]]]}, "properties": {"id": "hazard_beaumont-1911-033_0048", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [2645.0, 342.0, 154.0, 154.0], "centroid_lon": -94.0989882, "centroid_lat": 30.0934859, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1035941, 30.0940171], [-94.1032529, 30.0940171], [-94.1032529, 30.0938075], [-94.1035941, 30.0938075], [-94.1035941, 30.0940171]]]}, "properties": {"id": "hazard_beaumont-1911-033_0049", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1939.0, 272.0, 58.0, 58.0], "centroid_lon": -94.1034235, "centroid_lat": 30.0939123, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1041706, 30.0942484], [-94.1035, 30.0942484], [-94.1035, 30.0938364], [-94.1041706, 30.0938364], [-94.1041706, 30.0942484]]]}, "properties": {"id": "hazard_beaumont-1911-033_0050", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1841.0, 208.0, 114.0, 114.0], "centroid_lon": -94.1038353, "centroid_lat": 30.0940424, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1062118, 30.0942122], [-94.1055882, 30.0942122], [-94.1055882, 30.0938292], [-94.1062118, 30.0938292], [-94.1062118, 30.0942122]]]}, "properties": {"id": "hazard_beaumont-1911-033_0051", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1494.0, 218.0, 106.0, 106.0], "centroid_lon": -94.1059, "centroid_lat": 30.0940207, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1070588, 30.0935437], [-94.1064471, 30.0935437], [-94.1064471, 30.0931679], [-94.1070588, 30.0931679], [-94.1070588, 30.0935437]]]}, "properties": {"id": "hazard_beaumont-1911-033_0052", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1350.0, 403.0, 104.0, 104.0], "centroid_lon": -94.1067529, "centroid_lat": 30.0933558, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1064529, 30.0937461], [-94.1052529, 30.0937461], [-94.1052529, 30.0930089], [-94.1064529, 30.0930089], [-94.1064529, 30.0937461]]]}, "properties": {"id": "hazard_beaumont-1911-033_0053", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1453.0, 347.0, 204.0, 204.0], "centroid_lon": -94.1058529, "centroid_lat": 30.0933775, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1077647, 30.0936991], [-94.1070706, 30.0936991], [-94.1070706, 30.0932727], [-94.1077647, 30.0932727], [-94.1077647, 30.0936991]]]}, "properties": {"id": "hazard_beaumont-1911-033_0054", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [1230.0, 360.0, 118.0, 118.0], "centroid_lon": -94.1074176, "centroid_lat": 30.0934859, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1091412, 30.0937569], [-94.1081882, 30.0937569], [-94.1081882, 30.0931715], [-94.1091412, 30.0931715], [-94.1091412, 30.0937569]]]}, "properties": {"id": "hazard_beaumont-1911-033_0055", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [996.0, 344.0, 162.0, 162.0], "centroid_lon": -94.1086647, "centroid_lat": 30.0934642, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1122471, 30.0942845], [-94.1112471, 30.0942845], [-94.1112471, 30.0936702], [-94.1122471, 30.0936702], [-94.1122471, 30.0942845]]]}, "properties": {"id": "hazard_beaumont-1911-033_0056", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [468.0, 198.0, 170.0, 170.0], "centroid_lon": -94.1117471, "centroid_lat": 30.0939774, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1107176, 30.0937389], [-94.1099647, 30.0937389], [-94.1099647, 30.0932763], [-94.1107176, 30.0932763], [-94.1107176, 30.0937389]]]}, "properties": {"id": "hazard_beaumont-1911-033_0057", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [728.0, 349.0, 128.0, 128.0], "centroid_lon": -94.1103412, "centroid_lat": 30.0935076, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1113118, 30.0938184], [-94.1102294, 30.0938184], [-94.1102294, 30.0931535], [-94.1113118, 30.0931535], [-94.1113118, 30.0938184]]]}, "properties": {"id": "hazard_beaumont-1911-033_0058", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [627.0, 327.0, 184.0, 184.0], "centroid_lon": -94.1107706, "centroid_lat": 30.0934859, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1140647, 30.0945736], [-94.1137118, 30.0945736], [-94.1137118, 30.0943568], [-94.1140647, 30.0943568], [-94.1140647, 30.0945736]]]}, "properties": {"id": "hazard_beaumont-1911-033_0059", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [159.0, 118.0, 60.0, 60.0], "centroid_lon": -94.1138882, "centroid_lat": 30.0944652, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1140765, 30.0944038], [-94.1137118, 30.0944038], [-94.1137118, 30.0941797], [-94.1140765, 30.0941797], [-94.1140765, 30.0944038]]]}, "properties": {"id": "hazard_beaumont-1911-033_0060", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [157.0, 165.0, 62.0, 62.0], "centroid_lon": -94.1138941, "centroid_lat": 30.0942917, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1135765, 30.09457], [-94.1132353, 30.09457], [-94.1132353, 30.0943604], [-94.1135765, 30.0943604], [-94.1135765, 30.09457]]]}, "properties": {"id": "hazard_beaumont-1911-033_0061", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [242.0, 119.0, 58.0, 58.0], "centroid_lon": -94.1134059, "centroid_lat": 30.0944652, "rmse_meters": 0.0}}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-94.1135824, 30.0943893], [-94.1132294, 30.0943893], [-94.1132294, 30.0941725], [-94.1135824, 30.0941725], [-94.1135824, 30.0943893]]]}, "properties": {"id": "hazard_beaumont-1911-033_0062", "class_name": "tanque_circular", "confidence": 0.65, "parent_sheet": "beaumont-1911-033", "historical_year": 1891, "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)", "hazard_description": "Aboveground or Underground Bulk Storage Tank (Petroleum/Solvent)", "pixel_bbox": [241.0, 169.0, 60.0, 60.0], "centroid_lon": -94.1134059, "centroid_lat": 30.0942809, "rmse_meters": 0.0}}]};
+
+    let currentLayerGroup = L.layerGroup().addTo(map);
+
+    function createGeoJSONLayer(geojsonData) {
+      return L.geoJSON(geojsonData, {
+        style: function(feature) {
+          const isTank = feature.properties.class_name === 'tanque_circular';
+          return {
+            color: isTank ? '#d32f2f' : '#1976d2',
+            weight: 2.5,
+            opacity: 0.9,
+            fillColor: isTank ? '#ef5350' : '#42a5f5',
+            fillOpacity: 0.4
+          };
         },
-        {
-          "type": "Feature",
-          "geometry": {
-            "type": "Polygon",
-            "coordinates": [[
-              [-77.0108328, 41.2388594],
-              [-77.0054881, 41.2388594],
-              [-77.0054881, 41.2387367],
-              [-77.0108328, 41.2387367],
-              [-77.0108328, 41.2388594]
-            ]]
-          },
-          "properties": {
-            "id": "hazard_1891-003_0001",
-            "class_name": "rotulo_tanque",
-            "confidence": 0.919,
-            "parent_sheet": "1891-003",
-            "astm_e1527_status": "Corroborating Evidence: Cartographic Hazard Label",
-            "hazard_description": "Historical Chemical or Fuel Label (Confidence 91.9%)",
-            "centroid_lat": 41.2387980,
-            "centroid_lon": -77.0081605
-          }
-        },
-        {
-          "type": "Feature",
-          "geometry": {
-            "type": "Polygon",
-            "coordinates": [[
-              [-77.010845, 41.2391262],
-              [-77.0059762, 41.2391262],
-              [-77.0059762, 41.2389748],
-              [-77.010845, 41.2389748],
-              [-77.010845, 41.2391262]
-            ]]
-          },
-          "properties": {
-            "id": "hazard_1891-003_0002",
-            "class_name": "rotulo_tanque",
-            "confidence": 0.880,
-            "parent_sheet": "1891-003",
-            "astm_e1527_status": "Corroborating Evidence: Cartographic Hazard Label",
-            "hazard_description": "Historical Chemical or Fuel Label (Confidence 88.0%)",
-            "centroid_lat": 41.2390505,
-            "centroid_lon": -77.0084106
-          }
-        },
-        {
-          "type": "Feature",
-          "geometry": {
-            "type": "Polygon",
-            "coordinates": [[
-              [-77.0099298, 41.2387223],
-              [-77.0054149, 41.2387223],
-              [-77.0054149, 41.2386069],
-              [-77.0099298, 41.2386069],
-              [-77.0099298, 41.2387223]
-            ]]
-          },
-          "properties": {
-            "id": "hazard_1891-003_0003",
-            "class_name": "rotulo_tanque",
-            "confidence": 0.878,
-            "parent_sheet": "1891-003",
-            "astm_e1527_status": "Corroborating Evidence: Cartographic Hazard Label",
-            "hazard_description": "Historical Chemical or Fuel Label (Confidence 87.8%)",
-            "centroid_lat": 41.2386646,
-            "centroid_lon": -77.0076724
-          }
-        },
-        {
-          "type": "Feature",
-          "geometry": {
-            "type": "Polygon",
-            "coordinates": [[
-              [-77.0110647, 41.2379217],
-              [-77.0106254, 41.2379217],
-              [-77.0106254, 41.237662],
-              [-77.0110647, 41.237662],
-              [-77.0110647, 41.2379217]
-            ]]
-          },
-          "properties": {
-            "id": "hazard_1891-003_0004",
-            "class_name": "tanque_circular",
-            "confidence": 0.650,
-            "parent_sheet": "1891-003",
-            "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)",
-            "hazard_description": "Industrial Storage Tank Structure (Petroleum / Chemicals)",
-            "centroid_lat": 41.2377919,
-            "centroid_lon": -77.0108450
-          }
-        },
-        {
-          "type": "Feature",
-          "geometry": {
-            "type": "Polygon",
-            "coordinates": [[
-              [-77.010784, 41.2439948],
-              [-77.009759, 41.2439948],
-              [-77.009759, 41.243389],
-              [-77.010784, 41.243389],
-              [-77.010784, 41.2439948]
-            ]]
-          },
-          "properties": {
-            "id": "hazard_1891-003_0005",
-            "class_name": "tanque_circular",
-            "confidence": 0.650,
-            "parent_sheet": "1891-003",
-            "astm_e1527_status": "High Risk: Historical Recognized Environmental Condition (HREC)",
-            "hazard_description": "Large Industrial Bulk Storage Tank (84x84 px)",
-            "centroid_lat": 41.2436919,
-            "centroid_lon": -77.0102715
-          }
+        onEachFeature: function(feature, layer) {
+          const p = feature.properties;
+          const isTank = p.class_name === 'tanque_circular';
+          const badgeClass = isTank ? 'badge-hrec' : 'badge-label';
+
+          const popupContent = `
+            <div class="custom-popup">
+              <div class="popup-title" style="color: ${isTank ? '#c62828' : '#1565c0'};">
+                ${isTank ? '⚠️ ' + p.class_name : '🏷️ ' + p.class_name}
+              </div>
+              <div style="margin: 4px 0;">
+                <span class="badge ${badgeClass}">${p.astm_e1527_status}</span>
+              </div>
+              <div class="popup-desc">${p.hazard_description}</div>
+              <div class="popup-meta">
+                <strong>ID:</strong> ${p.id}<br/>
+                <strong>Confianza IA:</strong> ${(p.confidence * 100).toFixed(1)}%<br/>
+                <strong>Hoja Histórica:</strong> ${p.parent_sheet}<br/>
+                <strong>Coordenadas:</strong> Lat ${p.centroid_lat.toFixed(6)}, Lon ${p.centroid_lon.toFixed(6)}
+              </div>
+            </div>
+          `;
+          layer.bindPopup(popupContent);
+
+          const marker = L.circleMarker([p.centroid_lat, p.centroid_lon], {
+            radius: isTank ? 7 : 5,
+            fillColor: isTank ? '#c62828' : '#1565c0',
+            color: '#ffffff',
+            weight: 2,
+            opacity: 1,
+            fillOpacity: 0.9
+          }).bindPopup(popupContent);
+          currentLayerGroup.addLayer(marker);
         }
-      ]
-    };
+      });
+    }
 
-    // 4. Style and Render Polygons
-    const hazardsLayer = L.geoJSON(hazardsGeoJSON, {
-      style: function(feature) {
-        const isTank = feature.properties.class_name === 'tanque_circular';
-        return {
-          color: isTank ? '#d32f2f' : '#1976d2',
-          weight: 2.5,
-          opacity: 0.9,
-          fillColor: isTank ? '#ef5350' : '#42a5f5',
-          fillOpacity: 0.4
-        };
-      },
-      onEachFeature: function(feature, layer) {
-        const p = feature.properties;
-        const isTank = p.class_name === 'tanque_circular';
-        const badgeClass = isTank ? 'badge-hrec' : 'badge-label';
+    function switchCity(cityName) {
+      currentLayerGroup.clearLayers();
+      const btnB = document.getElementById('btn-beaumont');
+      const btnW = document.getElementById('btn-williamsport');
+      const infoP = document.getElementById('city-info');
+      const tankEl = document.getElementById('total-tanks');
+      const labelEl = document.getElementById('total-labels');
 
-        const popupContent = `
-          <div class="custom-popup">
-            <div class="popup-title" style="color: ${isTank ? '#c62828' : '#1565c0'};">
-              ${isTank ? '⚠️ ' + p.class_name : '🏷️ ' + p.class_name}
-            </div>
-            <div style="margin: 4px 0;">
-              <span class="badge ${badgeClass}">${p.astm_e1527_status}</span>
-            </div>
-            <div class="popup-desc">${p.hazard_description}</div>
-            <div class="popup-meta">
-              <strong>ID:</strong> ${p.id}<br/>
-              <strong>Confianza IA:</strong> ${(p.confidence * 100).toFixed(1)}%<br/>
-              <strong>Hoja Histórica:</strong> Sanborn ${p.parent_sheet} (1891)<br/>
-              <strong>Coordenadas:</strong> Lat ${p.centroid_lat.toFixed(6)}, Lon ${p.centroid_lon.toFixed(6)}
-            </div>
-          </div>
-        `;
-        layer.bindPopup(popupContent);
+      if (cityName === 'beaumont') {
+        btnB.classList.add('active');
+        btnW.classList.remove('active');
+        infoP.innerHTML = '<strong>Ubicación:</strong> Beaumont, Texas · Cuenca Spindletop (Hoja 33)';
+        tankEl.innerText = '62';
+        labelEl.innerText = '1';
 
-        // Also add a centroid circle marker
-        const marker = L.circleMarker([p.centroid_lat, p.centroid_lon], {
-          radius: isTank ? 7 : 5,
-          fillColor: isTank ? '#c62828' : '#1565c0',
-          color: '#ffffff',
-          weight: 2,
-          opacity: 1,
-          fillOpacity: 0.9
-        }).bindPopup(popupContent);
-        marker.addTo(map);
+        const geoLayer = createGeoJSONLayer(dataBeaumont);
+        currentLayerGroup.addLayer(geoLayer);
+        map.flyToBounds(geoLayer.getBounds().pad(0.2), { duration: 1.5 });
+      } else {
+        btnW.classList.add('active');
+        btnB.classList.remove('active');
+        infoP.innerHTML = '<strong>Ubicación:</strong> Williamsport, Pennsylvania (Hoja 003)';
+        tankEl.innerText = '2';
+        labelEl.innerText = '4';
+
+        const geoLayer = createGeoJSONLayer(dataWilliamsport);
+        currentLayerGroup.addLayer(geoLayer);
+        map.flyToBounds(geoLayer.getBounds().pad(0.3), { duration: 1.5 });
       }
-    }).addTo(map);
+    }
 
-    // Zoom map to bounds of hazards
-    map.fitBounds(hazardsLayer.getBounds().pad(0.3));
-
-    const overlayMaps = {
-      "Pasivos Históricos (Sanborn)": hazardsLayer
-    };
-
-    L.control.layers(baseMaps, overlayMaps, { collapsed: false }).addTo(map);
+    // Initial load: Beaumont
+    switchCity('beaumont');
+    L.control.layers(baseMaps, null, { collapsed: false }).addTo(map);
   </script>
 </body>
 </html>

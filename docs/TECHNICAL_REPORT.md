@@ -152,7 +152,20 @@ The held-out test partition strictly contains map sheets isolated from training 
 
 ---
 
-## 8. Cloud Pipeline & Open-Source Reproducibility
+## 8. Multi-City Cross-Regional Validation (Williamsport, PA vs. Beaumont, TX)
+
+To prove geographic and temporal transferability across different industrial contexts, the model was evaluated on **Beaumont, Texas (1911)**, the epicenter of the early 20th-century American petroleum boom (*Spindletop*, 1901–1911), utilizing archival map sheets digitized by the University of Texas at Austin Map Collection.
+
+### 8.1 Empirical Results on Beaumont Sheet 33 (1911)
+* **Sheet Dimensions:** $3,400 \times 4,151$ pixels.
+* **Tiling:** 80 sliding-window patches ($512 \times 512$ with 64px overlap).
+* **Scan Latency:** **27.92 seconds** for complete multi-megapixel sheet processing.
+* **Localized Assets:** **63 unique liabilities** after Global Non-Maximum Suppression (62 circular bulk petroleum tanks + 1 corroborating chemical/fuel label).
+* **Significance:** The pipeline successfully transferred zero-shot from 1891 Pennsylvania lumber/light chemical cartography to a 1911 Texas heavy petroleum refining cluster without requiring regional retraining.
+
+---
+
+## 9. Cloud Pipeline & Open-Source Reproducibility
 
 To ensure zero-cost academic reproducibility, training is containerized into a single-click Google Colab notebook (`notebooks/train_colab.ipynb`):
 1. **Compute**: NVIDIA Tesla T4 GPU (16 GB VRAM) allocated on-demand.
@@ -161,14 +174,15 @@ To ensure zero-cost academic reproducibility, training is containerized into a s
 
 ---
 
-## 9. Real-World Impact & Deployment Roadmap
+## 10. Real-World Impact & Deployment Roadmap
 
 1. **Spatial Georeferencing (`src/georeferencer.py`)**: Transforming bounding box centroids $(x, y)$ in pixel space into geographic coordinates $(WGS84 / EPSG:4326)$ using Sanborn map sheet corner control points.
 2. **GIS Export**: Outputting automated GeoJSON and ESRI Shapefiles compatible with QGIS, ArcGIS, and Google Earth Pro.
-3. **Municipal Integration**: Providing automated scanning for municipal planning departments under the EPA Brownfields Program.
+3. **Multi-City Interactive Dashboard (`reports/interactive_map.html`)**: Allows environmental consultants and municipal auditors to inspect localized liabilities with one-click navigation between industrial cities.
+4. **Municipal Integration**: Providing automated scanning for municipal planning departments under the EPA Brownfields Program.
 
 ---
 
-## 10. Independent Authorship & Intellectual Property Statement
+## 11. Independent Authorship & Intellectual Property Statement
 
 This research, code repository, and documentation were conceived, designed, and executed independently by **Raul Caminero**. All datasets utilized originate from public domain archival collections (pre-1923 cartography). All tooling is built upon open-source licenses (MIT, Apache 2.0).

@@ -32,13 +32,14 @@ flowchart TD
 * **Fase 0 (Spike de Legibilidad):** **SUPERADA.** Se validó empíricamente con 20 hojas de 1891 que rótulos históricos (`Oil`, `Storage`, `Boiler`, `Water`, `Gas`) son legibles por OCR en 2.94s/hoja. Ver [docs/fase0_spike_report.md](docs/fase0_spike_report.md).
 * **Fase 1 (Dataset y Supervisión Débil):** **COMPLETADA.** Segmentación de 209 tiles ($512 \times 512$), protocolo de etiquetado [docs/guia_etiquetado.md](docs/guia_etiquetado.md), pre-etiquetado automático heurístico y partición por hojas (`train`: 165, `val`: 22, `test`: 22) para evitar fuga de datos (*data leakage*).
 * **Fase 2 (Baselines y Evaluación):** **COMPLETADA.** Motor de cálculo de métricas ($IoU$, $Precision$, $Recall$, $F_1$, $mAP@50$), suite de pruebas unitarias (`tests/test_eval_metrics.py`), y entrenamiento en Google Colab con GPU Tesla T4 (50 épocas en 2.5 min). **Resultado en Test Ciego:** `tanque_circular` alcanzó **$64.9\%$ $mAP@50$** y **$63.2\%$ Recall**. Ver [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md).
-* **Fase 3 (Georreferenciación y GIS):** **EN EJECUCIÓN.** Transformación afín de coordenadas de píxeles a latitud/longitud real ($WGS84$ / EPSG:4326) con exportación a GeoJSON compatible con Google Earth y QGIS.
+* **Fase 3 (Georreferenciación, GIS y Visor Multi-Ciudad):** **COMPLETADA.** Transformación afín por mínimos cuadrados de coordenadas de píxeles a latitud/longitud real ($WGS84$ / EPSG:4326), exportación de capas GeoJSON/CSV y visor interactivo multi-ciudad ([reports/interactive_map.html](reports/interactive_map.html)) cubriendo **Williamsport, PA (1891)** y el cluster petrolero de **Beaumont, TX (1911 · 63 activos localizados)**.
 
 ---
 
 ## 3. Documentación Técnica y Científica
 
 Para conocer a fondo la metodología, decisiones de diseño y fundamentos para auditorías ambientales:
+* [Manuscrito Académico / Preprint NIW](docs/NIW_ACADEMIC_PREPRINT.md) — *Artículo científico formal para la petición de residencia permanente por Interés Nacional.*
 * [Reporte de Investigación Técnica (Whitepaper)](docs/TECHNICAL_REPORT.md) — *Documento central de arquitectura, metodología y justificación NIW.*
 * [Informe de Resultados Fase 0 (Spike)](docs/fase0_spike_report.md) — *Pruebas de viabilidad empírica con 20 hojas históricas.*
 * [Guía Formal de Etiquetado](docs/guia_etiquetado.md) — *Estándar de anotación para `tanque_circular` y `rotulo_tanque`.*
