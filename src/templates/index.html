@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hazard-Scan | Auditoría Ambiental de Mapas Históricos Sanborn</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Leaflet CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    .custom-popup .leaflet-popup-content-wrapper { border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+    #leaflet-map { min-height: 520px; width: 100%; border-radius: 0.5rem; }
+    .drop-zone--over { border-color: #ef4444 !important; background-color: #fef2f2 !important; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- Navigation Bar -->
+  <header class="bg-slate-900 text-white shadow-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-lg bg-red-600 flex items-center justify-center text-white shadow-lg shadow-red-600/30 font-bold text-xl">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+            Hazard-Scan <span class="text-xs bg-red-950 text-red-400 font-medium px-2 py-0.5 rounded border border-red-800">v1.0 NIW</span>
+          </h1>
+          <p class="text-xs text-slate-400">Auditoría Ambiental Automatizada de Mapas Sanborn (1880–1922) &bull; ASTM E1527-21</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-4 text-sm">
+        <a href="https://github.com/raulcaminero/hazard-scan" target="_blank" class="text-slate-300 hover:text-white flex items-center gap-1.5 transition">
+          <i class="fa-brands fa-github text-lg"></i> GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Left Controls Sidebar (4 cols) -->
+    <div class="lg:col-span-4 space-y-5">
+
+      <!-- Upload / Sample Card -->
+      <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+        <h2 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-map-location-dot text-red-600"></i> Entrada de Mapa Sanborn
+        </h2>
+
+        <!-- Sample Selector -->
+        <div class="mb-4">
+          <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Carga Rápida de Muestra:</label>
+          <select id="sample-select" class="w-full text-sm border border-slate-300 rounded-lg p-2.5 bg-slate-50 focus:ring-2 focus:ring-red-500 focus:outline-none">
+            <option value="">-- Seleccionar Muestra Histórica --</option>
+          </select>
+        </div>
+
+        <div class="relative flex py-1 items-center mb-4">
+          <div class="flex-grow border-t border-slate-200"></div>
+          <span class="flex-shrink mx-3 text-xs text-slate-400 uppercase font-semibold">o subir archivo</span>
+          <div class="flex-grow border-t border-slate-200"></div>
+        </div>
+
+        <!-- Drag & Drop Zone -->
+        <div id="drop-zone" class="border-2 border-dashed border-slate-300 rounded-xl p-5 text-center hover:border-red-500 hover:bg-slate-50 transition cursor-pointer">
+          <i class="fa-solid fa-cloud-arrow-up text-3xl text-slate-400 mb-2"></i>
+          <p class="text-sm font-medium text-slate-700">Arrastra tu mapa aquí</p>
+          <p class="text-xs text-slate-500 mt-1">Soporta JPG, PNG, TIFF de alta resolución</p>
+          <input type="file" id="file-input" class="hidden" accept="image/*">
+        </div>
+        <p id="file-name-display" class="text-xs text-emerald-600 font-semibold mt-2 hidden text-center truncate"></p>
+      </div>
+
+      <!-- Georeference & Parameters Card -->
+      <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 space-y-4">
+        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-compass text-slate-700"></i> Coordenadas de Georreferenciación (WGS84)
+        </h3>
+
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div>
+            <label class="block font-medium text-slate-600 mb-1">Oeste (West Lon):</label>
+            <input type="number" step="0.0001" id="geo-west" value="-77.0250" class="w-full border border-slate-300 rounded p-1.5 bg-slate-50 text-slate-800">
+          </div>
+          <div>
+            <label class="block font-medium text-slate-600 mb-1">Norte (North Lat):</label>
+            <input type="number" step="0.0001" id="geo-north" value="41.2460" class="w-full border border-slate-300 rounded p-1.5 bg-slate-50 text-slate-800">
+          </div>
+          <div>
+            <label class="block font-medium text-slate-600 mb-1">Este (East Lon):</label>
+            <input type="number" step="0.0001" id="geo-east" value="-77.0050" class="w-full border border-slate-300 rounded p-1.5 bg-slate-50 text-slate-800">
+          </div>
+          <div>
+            <label class="block font-medium text-slate-600 mb-1">Sur (South Lat):</label>
+            <input type="number" step="0.0001" id="geo-south" value="41.2320" class="w-full border border-slate-300 rounded p-1.5 bg-slate-50 text-slate-800">
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-medium text-slate-700 mb-1">
+            <span>Umbral de Confianza IA:</span>
+            <span id="conf-val" class="font-bold text-red-600">40%</span>
+          </div>
+          <input type="range" id="conf-range" min="0.15" max="0.85" step="0.05" value="0.40" class="w-full accent-red-600 cursor-pointer">
+        </div>
+
+        <!-- Big Scan CTA -->
+        <button id="btn-scan" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl shadow-lg shadow-red-600/30 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-bolt"></i> Escanear Pasivos Ambientales
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Right Results Panel (8 cols) -->
+    <div class="lg:col-span-8 space-y-5">
+
+      <!-- Top KPI Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 text-center">
+          <p class="text-xs text-slate-500 uppercase font-semibold">Total Pasivos</p>
+          <p id="kpi-total" class="text-2xl font-bold text-slate-900 mt-1">--</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 text-center border-l-4 border-l-red-600">
+          <p class="text-xs text-slate-500 uppercase font-semibold">Tanques (HREC)</p>
+          <p id="kpi-tanks" class="text-2xl font-bold text-red-600 mt-1">--</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 text-center border-l-4 border-l-blue-600">
+          <p class="text-xs text-slate-500 uppercase font-semibold">Rótulos Químicos</p>
+          <p id="kpi-labels" class="text-2xl font-bold text-blue-600 mt-1">--</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 text-center">
+          <p class="text-xs text-slate-500 uppercase font-semibold">Latencia</p>
+          <p id="kpi-latency" class="text-2xl font-bold text-slate-700 mt-1">--</p>
+        </div>
+      </div>
+
+      <!-- Main Visual Tabs Card -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        
+        <!-- Tabs Header -->
+        <div class="bg-slate-50 border-b border-slate-200 px-4 py-2.5 flex justify-between items-center flex-wrap gap-2">
+          <div class="flex space-x-2">
+            <button id="tab-btn-map" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-red-600 text-white transition" onclick="setTab('map')">
+              <i class="fa-solid fa-earth-americas mr-1"></i> Visor Satelital GIS
+            </button>
+            <button id="tab-btn-img" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-200 text-slate-700 hover:bg-slate-300 transition" onclick="setTab('img')">
+              <i class="fa-solid fa-image mr-1"></i> Mapa Anotado IA
+            </button>
+            <button id="tab-btn-table" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-200 text-slate-700 hover:bg-slate-300 transition" onclick="setTab('table')">
+              <i class="fa-solid fa-table-list mr-1"></i> Tabla ASTM E1527-21
+            </button>
+          </div>
+
+          <!-- Download Action Buttons -->
+          <div id="export-buttons" class="hidden flex items-center space-x-2">
+            <a id="btn-dl-geojson" href="#" download class="px-2.5 py-1 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded transition flex items-center gap-1">
+              <i class="fa-solid fa-download"></i> GeoJSON
+            </a>
+            <a id="btn-dl-csv" href="#" download class="px-2.5 py-1 text-xs font-semibold bg-slate-700 hover:bg-slate-800 text-white rounded transition flex items-center gap-1">
+              <i class="fa-solid fa-file-csv"></i> CSV
+            </a>
+          </div>
+        </div>
+
+        <!-- Tab 1: Leaflet Satellite Map -->
+        <div id="tab-pane-map" class="p-3">
+          <div id="leaflet-map"></div>
+        </div>
+
+        <!-- Tab 2: Annotated Historical Map -->
+        <div id="tab-pane-img" class="p-4 hidden text-center">
+          <div id="img-placeholder" class="py-20 text-slate-400">
+            <i class="fa-regular fa-image text-4xl mb-2"></i>
+            <p class="text-sm">Ejecuta un escaneo para ver el mapa con las cajas delimitadoras de la IA.</p>
+          </div>
+          <img id="annotated-img" src="" alt="Mapa Anotado" class="max-h-[600px] mx-auto rounded border border-slate-300 shadow hidden">
+        </div>
+
+        <!-- Tab 3: Tabular Audit Summary -->
+        <div id="tab-pane-table" class="p-4 hidden overflow-x-auto">
+          <table class="w-full text-left text-xs text-slate-700 border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-900 border-b border-slate-200">
+                <th class="p-2.5">ID</th>
+                <th class="p-2.5">Clase</th>
+                <th class="p-2.5">Confianza</th>
+                <th class="p-2.5">Coordenadas GPS</th>
+                <th class="p-2.5">Estatus Regulatorio ASTM E1527-21</th>
+              </tr>
+            </thead>
+            <tbody id="table-body" class="divide-y divide-slate-200">
+              <tr>
+                <td colspan="5" class="p-8 text-center text-slate-400">Sin datos de escaneo cargados.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-3 text-center text-xs text-slate-500">
+    Hazard-Scan &bull; Desarrollado por <strong>Raul Caminero</strong> &bull; Licencia MIT &bull; 
+    <a href="https://github.com/raulcaminero/hazard-scan" target="_blank" class="text-blue-600 hover:underline">Repositorio de Código Abierto</a>
+  </footer>
+
+  <!-- Application Logic -->
+  <script>
+    let map, hazardsLayer;
+    let selectedFile = null;
+
+    // 1. Init Leaflet Map
+    function initMap() {
+      map = L.map('leaflet-map').setView([41.2405, -77.0090], 15);
+      
+      const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19,
+        attribution: 'Tiles &copy; Esri'
+      }).addTo(map);
+
+      const streets = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap'
+      });
+
+      L.control.layers({ "Satélite (Esri)": satellite, "Callejero": streets }, null, { position: 'bottomright' }).addTo(map);
+      hazardsLayer = L.layerGroup().addTo(map);
+    }
+
+    // 2. Fetch Samples
+    async function loadSamples() {
+      try {
+        const res = await fetch('/api/samples');
+        const samples = await res.json();
+        const select = document.getElementById('sample-select');
+        samples.forEach(s => {
+          const opt = document.createElement('option');
+          opt.value = s.id;
+          opt.innerText = s.name;
+          opt.dataset.west = s.west;
+          opt.dataset.north = s.north;
+          opt.dataset.east = s.east;
+          opt.dataset.south = s.south;
+          select.appendChild(opt);
+        });
+      } catch (e) {
+        console.error('Failed to load samples', e);
+      }
+    }
+
+    // 3. UI Interactions
+    document.getElementById('sample-select').addEventListener('change', function() {
+      const opt = this.options[this.selectedIndex];
+      if (opt.value) {
+        selectedFile = null;
+        document.getElementById('file-name-display').classList.add('hidden');
+        document.getElementById('geo-west').value = opt.dataset.west;
+        document.getElementById('geo-north').value = opt.dataset.north;
+        document.getElementById('geo-east').value = opt.dataset.east;
+        document.getElementById('geo-south').value = opt.dataset.south;
+      }
+    });
+
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drop-zone--over'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drop-zone--over'));
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('drop-zone--over');
+      if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length) handleFile(fileInput.files[0]);
+    });
+
+    function handleFile(file) {
+      selectedFile = file;
+      document.getElementById('sample-select').value = "";
+      const display = document.getElementById('file-name-display');
+      display.innerText = "Archivo cargado: " + file.name;
+      display.classList.remove('hidden');
+    }
+
+    document.getElementById('conf-range').addEventListener('input', function() {
+      document.getElementById('conf-val').innerText = Math.round(this.value * 100) + '%';
+    });
+
+    function setTab(tabName) {
+      ['map', 'img', 'table'].forEach(t => {
+        document.getElementById(`tab-pane-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-btn-${t}`);
+        btn.className = "px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-200 text-slate-700 hover:bg-slate-300 transition";
+      });
+      document.getElementById(`tab-pane-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      activeBtn.className = "px-3.5 py-1.5 text-xs font-bold rounded-lg bg-red-600 text-white transition";
+      if (tabName === 'map' && map) {
+        setTimeout(() => map.invalidateSize(), 100);
+      }
+    }
+
+    // 4. Trigger Scan
+    document.getElementById('btn-scan').addEventListener('click', async () => {
+      const sampleId = document.getElementById('sample-select').value;
+      if (!selectedFile && !sampleId) {
+        alert("Por favor selecciona una muestra histórica o sube un mapa.");
+        return;
+      }
+
+      const btn = document.getElementById('btn-scan');
+      const oldText = btn.innerHTML;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Escaneando...`;
+      btn.disabled = true;
+
+      const fd = new FormData();
+      if (selectedFile) fd.append('file', selectedFile);
+      if (sampleId) fd.append('sample_id', sampleId);
+      fd.append('west', document.getElementById('geo-west').value);
+      fd.append('north', document.getElementById('geo-north').value);
+      fd.append('east', document.getElementById('geo-east').value);
+      fd.append('south', document.getElementById('geo-south').value);
+      fd.append('confidence', document.getElementById('conf-range').value);
+
+      try {
+        const res = await fetch('/api/scan', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error al escanear');
+
+        // Update KPIs
+        document.getElementById('kpi-total').innerText = data.total_assets;
+        document.getElementById('kpi-tanks').innerText = data.total_tanks;
+        document.getElementById('kpi-labels').innerText = data.total_labels;
+        document.getElementById('kpi-latency').innerText = data.scan_time_sec + 's';
+
+        // Update Downloads
+        document.getElementById('btn-dl-geojson').href = data.geojson_url;
+        document.getElementById('btn-dl-csv').href = data.csv_url;
+        document.getElementById('export-buttons').classList.remove('hidden');
+
+        // Update Annotated Image
+        const img = document.getElementById('annotated-img');
+        img.src = data.annotated_preview_url + '?t=' + Date.now();
+        img.classList.remove('hidden');
+        document.getElementById('img-placeholder').classList.add('hidden');
+
+        // Render on Leaflet Map
+        hazardsLayer.clearLayers();
+        const geoLayer = L.geoJSON(data.geojson_data, {
+          style: function(f) {
+            const isTank = f.properties.class_name === 'tanque_circular';
+            return {
+              color: isTank ? '#dc2626' : '#2563eb',
+              weight: 2.5,
+              opacity: 0.9,
+              fillColor: isTank ? '#ef4444' : '#3b82f6',
+              fillOpacity: 0.4
+            };
+          },
+          onEachFeature: function(f, layer) {
+            const p = f.properties;
+            const isTank = p.class_name === 'tanque_circular';
+            layer.bindPopup(`
+              <div class="custom-popup text-xs">
+                <div class="font-bold text-sm ${isTank ? 'text-red-700' : 'text-blue-700'} mb-1">
+                  ${isTank ? '⚠️ ' + p.class_name : '🏷️ ' + p.class_name}
+                </div>
+                <div class="text-slate-700 mb-1"><strong>Status:</strong> ${p.astm_e1527_status}</div>
+                <div class="text-slate-600 mb-1"><strong>Confianza:</strong> ${(p.confidence * 100).toFixed(1)}%</div>
+                <div class="text-slate-500 text-[11px]">Lat: ${p.centroid_lat.toFixed(6)}, Lon: ${p.centroid_lon.toFixed(6)}</div>
+              </div>
+            `);
+          }
+        });
+        hazardsLayer.addLayer(geoLayer);
+        map.fitBounds(geoLayer.getBounds().pad(0.2));
+
+        // Update Table
+        const tbody = document.getElementById('table-body');
+        tbody.innerHTML = '';
+        data.features_summary.forEach(feat => {
+          const isTank = feat.class_name === 'tanque_circular';
+          const tr = document.createElement('tr');
+          tr.className = "hover:bg-slate-50 transition";
+          tr.innerHTML = `
+            <td class="p-2 font-mono font-bold">${feat.id}</td>
+            <td class="p-2"><span class="px-2 py-0.5 rounded text-[11px] font-bold ${isTank ? 'bg-red-100 text-red-800' : 'bg-blue-100 text-blue-800'}">${feat.class_name}</span></td>
+            <td class="p-2 font-bold">${(feat.confidence * 100).toFixed(1)}%</td>
+            <td class="p-2 font-mono text-[11px]">${feat.centroid_lat.toFixed(5)}, ${feat.centroid_lon.toFixed(5)}</td>
+            <td class="p-2 text-[11px] text-slate-600">${feat.astm_status}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+      } catch (err) {
+        alert("Error: " + err.message);
+      } finally {
+        btn.innerHTML = oldText;
+        btn.disabled = false;
+      }
+    });
+
+    window.onload = () => {
+      initMap();
+      loadSamples();
+    };
+  </script>
+</body>
+</html>

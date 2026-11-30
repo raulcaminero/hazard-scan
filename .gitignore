@@ -11,6 +11,7 @@ __pycache__/
 data/samples/
 data/raw/
 data/tiffs/
+data/app_outputs/
 data/spike_results/*_annotated.jpg
 data/annotations/raw_crops/
 data/annotations/auto_labels/previews/

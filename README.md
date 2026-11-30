@@ -6,7 +6,9 @@
 [![Phase 0: Passed](https://img.shields.io/badge/Fase%200%20(Spike)-Passed%20(14%20Hits)-brightgreen)](docs/fase0_spike_report.md)
 [![Phase 1: Dataset](https://img.shields.io/badge/Fase%201%20(Data)-209%20Tiles%20Tiled%20%26%20Labeled-blue)](docs/guia_etiquetado.md)
 [![Phase 2: YOLOv11](https://img.shields.io/badge/Fase%202%20(YOLOv11)-mAP%4050%2064.9%25%20(Tanks)-brightgreen)](docs/TECHNICAL_REPORT.md)
-[![Phase 3: Georeferencing](https://img.shields.io/badge/Fase%203%20(GIS)-In%20Progress-orange)](src/georeferencer.py)
+[![Phase 3: Georeferencing](https://img.shields.io/badge/Fase%203%20(GIS)-Completed%20(PA%20%26%20TX)-brightgreen)](src/georeferencer.py)
+[![Web Dashboard](https://img.shields.io/badge/Web%20App-Flask%20%26%20Leaflet-emerald)](src/app.py)
+[![Tests: 14 Passed](https://img.shields.io/badge/Tests-14%2F14%20Passing-brightgreen)](tests/)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -70,17 +72,30 @@ hazard-scan/
 │   └── protocolo_evaluacion_metricas.md # Especificación matemática de métricas
 ├── notebooks/
 │   └── train_colab.ipynb         # Notebook de entrenamiento en Google Colab (GPU T4)
+├── reports/
+│   ├── Hazard_Scan_NIW_Academic_Preprint.pdf # Paper científico oficial en PDF
+│   ├── Hazard_Scan_Academic_Preprint.html    # Versión web del paper
+│   └── interactive_map.html      # Visor GIS multi-ciudad interactivo (Leaflet)
 ├── src/
+│   ├── app.py                    # Servidor web Flask y API REST del dashboard
 │   ├── auto_labeler.py           # Supervisión débil para generación de pseudo-etiquetas
-│   ├── download_archive_sheets.py# Ingesta automatizada desde Internet Archive
+│   ├── download_archive_sheets.py# Ingesta automatizada desde Internet Archive y UT Austin
 │   ├── eval_metrics.py           # Motor de evaluación benchmark (IoU, mAP@50, F1)
 │   ├── fase0_full_evaluation.py   # Runner de validación para Fase 0
 │   ├── fase0_spike.py             # Pipeline híbrido Hough + RapidOCR
+│   ├── generate_pdf_preprint.py  # Generador ReportLab del paper científico en PDF
+│   ├── georeferencer.py          # Motor de georreferenciación afín WGS84 / EPSG:4326
+│   ├── predict.py                # Inferencia local directa (PyTorch y ONNX)
 │   ├── prepare_annotation_dataset.py # Generador de tiles con solapamiento y filtrado
+│   ├── scan_full_sheet.py        # Escáner de hojas completas con NMS y exportación GIS
 │   ├── split_dataset.py          # Particionador por hojas anti-data leakage
-│   └── train_yolo.py             # Script de fine-tuning YOLOv11 y exportación ONNX
+│   ├── train_yolo.py             # Script de fine-tuning YOLOv11 y exportación ONNX
+│   └── templates/
+│       └── index.html            # Dashboard web interactivo (Tailwind + Leaflet)
 ├── tests/
-│   └── test_eval_metrics.py      # Suite de pruebas unitarias automatizadas (6 tests)
+│   ├── test_app.py               # Tests unitarios del backend Flask
+│   ├── test_eval_metrics.py      # Tests del motor de métricas IoU/mAP
+│   └── test_georeferencer.py     # Tests de georreferenciación y GeoJSON
 ├── requirements.txt              # Dependencias de Python
 └── README.md
 ```
@@ -105,8 +120,12 @@ source .venv/Scripts/activate  # En Windows: .venv\Scripts\activate
 # 3. Instalar dependencias
 pip install -r requirements.txt
 
-# 4. Correr la suite de pruebas unitarias de métricas
-pytest tests/
+# 4. Correr la suite de pruebas unitarias automatizadas (14 tests)
+python -m unittest discover tests
+
+# 5. Iniciar la aplicación web interactiva de auditoría
+python src/app.py
+# Abre en tu navegador: http://127.0.0.1:5000
 ```
 
 ---
