@@ -58,6 +58,42 @@ SAMPLES = {
         "south": 30.0800,
         "year": 1911,
     },
+    "ca-stockton-1917-082": {
+        "name": "Stockton, CA (1917 · Plate 0082 LoC)",
+        "path": PROJECT_DIR / "data" / "samples" / "california_sanborn" / "ca-stockton-1917-plate0082.jpg",
+        "west": -121.2925,
+        "north": 37.9498,
+        "east": -121.2865,
+        "south": 37.9435,
+        "year": 1917,
+    },
+    "ca-sanjose-1891-004": {
+        "name": "San Jose, CA (1891 · Sheet 41 LoC)",
+        "path": PROJECT_DIR / "data" / "samples" / "california_sanborn" / "ca-sanjose-loc-003-4.jpg",
+        "west": -121.9015,
+        "north": 37.3525,
+        "east": -121.8940,
+        "south": 37.3475,
+        "year": 1891,
+    },
+    "ca-petaluma-1894-024": {
+        "name": "Petaluma, CA (1894 · Sheet 24 LoC)",
+        "path": PROJECT_DIR / "data" / "samples" / "california_sanborn" / "ca-petaluma-loc-003-24.jpg",
+        "west": -122.6430,
+        "north": 38.2345,
+        "east": -122.6360,
+        "south": 38.2290,
+        "year": 1894,
+    },
+    "williamsport-1891-tile-demo": {
+        "name": "Williamsport, PA (1891 · Built-in Demo Tile)",
+        "path": PROJECT_DIR / "data" / "dataset" / "images" / "test" / "1891-002_t0000.jpg",
+        "west": -77.0180,
+        "north": 41.2420,
+        "east": -77.0120,
+        "south": 41.2380,
+        "year": 1891,
+    },
 }
 
 

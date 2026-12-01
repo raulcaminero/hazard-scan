@@ -1,0 +1,79 @@
+{
+  "generated_at": "2026-11-30 22:03:16",
+  "regions_validated": 3,
+  "cities": [
+    {
+      "city": "Williamsport, PA",
+      "region": "Northeast",
+      "year": 1891,
+      "role": "Training & In-Domain Test Corpus",
+      "total_assets_mapped": 6
+    },
+    {
+      "city": "Beaumont, TX",
+      "region": "South / Gulf Coast",
+      "year": 1911,
+      "role": "Zero-Shot Out-of-State Validation #1 (Spindletop Oil Basin)",
+      "total_assets_mapped": 63
+    },
+    {
+      "city": "California (Stockton \u00b7 San Jose \u00b7 Petaluma)",
+      "region": "West Coast / Pacific",
+      "year": "1891\u20131917",
+      "role": "Zero-Shot Out-of-State Validation #2 & Active Learning (Library of Congress)",
+      "sheets_scanned": 3,
+      "total_assets_mapped": 28,
+      "total_tanks": 23,
+      "total_labels": 5,
+      "scan_time_sec": 111.43,
+      "sheet_breakdown": [
+        {
+          "sheet_id": "ca-stockton-1917-082",
+          "city": "Stockton, CA",
+          "district": "Stockton Mormon Channel / Western States Gas & Electric Co. (1917 \u00b7 Plate 0082)",
+          "dimensions": "2928x3400",
+          "scan_time_sec": 45.07,
+          "total_assets": 15,
+          "tanks": 12,
+          "labels": 3
+        },
+        {
+          "sheet_id": "ca-sanjose-1891-004",
+          "city": "San Jose, CA",
+          "district": "San Jose Taylor St. & N. First St. Tank Houses (LoC sanborn00817 \u00b7 Sheet 41)",
+          "dimensions": "2337x3400",
+          "scan_time_sec": 31.44,
+          "total_assets": 7,
+          "tanks": 5,
+          "labels": 2
+        },
+        {
+          "sheet_id": "ca-petaluma-1894-024",
+          "city": "Petaluma, CA",
+          "district": "Petaluma 2nd\u20136th St. Corridor (Dec. 1894 \u00b7 LoC sanborn00756 \u00b7 Sheet 24)",
+          "dimensions": "2866x3400",
+          "scan_time_sec": 34.92,
+          "total_assets": 6,
+          "tanks": 6,
+          "labels": 0
+        }
+      ]
+    }
+  ],
+  "active_learning_california_loc": {
+    "total_tiles_scanned": 160,
+    "candidate_tiles_with_signals": 94,
+    "selected_hard_examples": 15,
+    "annotation_budget_savings_pct": 90.6,
+    "total_yolo_detections": 595,
+    "total_symbolic_detections": 261
+  },
+  "active_learning_sf_1905_lowres_domain_shift": {
+    "total_tiles_scanned": 36,
+    "candidate_tiles_with_signals": 36,
+    "selected_hard_examples": 12,
+    "annotation_budget_savings_pct": 66.7,
+    "total_yolo_detections": 1087,
+    "total_symbolic_detections": 1957
+  }
+}

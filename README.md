@@ -9,9 +9,10 @@
 [![Phase 1: Dataset](https://img.shields.io/badge/Fase%201%20(Data)-209%20Tiles%20Tiled%20%26%20Labeled-blue)](docs/guia_etiquetado.md)
 [![Phase 2: YOLOv11](https://img.shields.io/badge/Fase%202%20(YOLOv11)-mAP%4050%2064.9%25%20(Tanks)-brightgreen)](docs/TECHNICAL_REPORT.md)
 [![Phase 2: OCR Refinement](https://img.shields.io/badge/Fase%202%20(OCR)-%2B100%25%20Yield%20Gain-brightgreen)](docs/FASE2_OCR_BENCHMARK_REPORT.md)
-[![Phase 3: Georeferencing](https://img.shields.io/badge/Fase%203%20(GIS)-Completed%20(PA%20%26%20TX)-brightgreen)](src/georeferencer.py)
+[![Phase 3: Coast-to-Coast GIS](https://img.shields.io/badge/Fase%203%20(GIS)-PA%20%C2%B7%20TX%20%C2%B7%20CA%20(97%20Assets)-brightgreen)](docs/FASE3_MULTICITY_ACTIVE_LEARNING_REPORT.md)
+[![Active Learning](https://img.shields.io/badge/Active%20Learning-90.6%25%20Budget%20Savings-blueviolet)](src/active_learning.py)
 [![Web Dashboard](https://img.shields.io/badge/Web%20App-Flask%20%26%20Leaflet-emerald)](src/app.py)
-[![Tests: 25 Passed](https://img.shields.io/badge/Tests-25%2F25%20Passing-brightgreen)](tests/)
+[![Tests: 33 Passed](https://img.shields.io/badge/Tests-33%2F33%20Passing-brightgreen)](tests/)
 [![Python 3.10 | 3.11 | 3.12](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -31,13 +32,13 @@
 flowchart TD
     F0["Fase 0: Spike de Legibilidad\n(20 hojas · 1891)\nSUPERADA ✓"] --> F1["Fase 1: Dataset & Anotación\n(209 crops · Split Cero-Leakage)\nCOMPLETADA ✓"]
     F1 --> F2["Fase 2: Tres Baselines & Métricas\n(YOLOv11: mAP@50 64.9% en tanques)\nCOMPLETADA ✓"]
-    F2 --> F3["Fase 3: Georreferenciación & GIS\n(Píxeles a WGS84 · GeoJSON / QGIS)\nEN PROGRESO"]
+    F2 --> F3["Fase 3: Georreferenciación, Multi-Ciudad & Active Learning\n(PA · TX · CA · 97 Activos · 90.6% Ahorro AL)\nCOMPLETADA ✓"]
 ```
 
 * **Fase 0 (Spike de Legibilidad):** **SUPERADA.** Se validó empíricamente con 20 hojas de 1891 que rótulos históricos (`Oil`, `Storage`, `Boiler`, `Water`, `Gas`) son legibles por OCR en 2.94s/hoja. Ver [docs/fase0_spike_report.md](docs/fase0_spike_report.md).
 * **Fase 1 (Dataset y Supervisión Débil):** **COMPLETADA.** Segmentación de 209 tiles ($512 \times 512$), protocolo de etiquetado [docs/guia_etiquetado.md](docs/guia_etiquetado.md), pre-etiquetado automático heurístico y partición por hojas (`train`: 165, `val`: 22, `test`: 22) para evitar fuga de datos (*data leakage*).
-* **Fase 2 (Baselines y Evaluación):** **COMPLETADA.** Motor de cálculo de métricas ($IoU$, $Precision$, $Recall$, $F_1$, $mAP@50$), suite de pruebas unitarias (`tests/test_eval_metrics.py`), y entrenamiento en Google Colab con GPU Tesla T4 (50 épocas en 2.5 min). **Resultado en Test Ciego:** `tanque_circular` alcanzó **$64.9\%$ $mAP@50$** y **$63.2\%$ Recall**. Ver [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md).
-* **Fase 3 (Georreferenciación, GIS y Visor Multi-Ciudad):** **COMPLETADA.** Transformación afín por mínimos cuadrados de coordenadas de píxeles a latitud/longitud real ($WGS84$ / EPSG:4326), exportación de capas GeoJSON/CSV y visor interactivo multi-ciudad ([reports/interactive_map.html](reports/interactive_map.html)) cubriendo **Williamsport, PA (1891)** y el cluster petrolero de **Beaumont, TX (1911 · 63 activos localizados)**.
+* **Fase 2 (Baselines, YOLOv11 & Refinamiento OCR):** **COMPLETADA.** Motor de cálculo de métricas ($IoU$, $Precision$, $Recall$, $F_1$, $mAP@50$), entrenamiento en Google Colab con GPU Tesla T4 (`tanque_circular`: **$64.9\%$ $mAP@50$**) y motor **HistoricalMapOCR** con CLAHE, tri-orientación y Levenshtein (**+100% incremento en detección**). Ver [docs/FASE2_OCR_BENCHMARK_REPORT.md](docs/FASE2_OCR_BENCHMARK_REPORT.md).
+* **Fase 3 (Georreferenciación Costa a Costa & Active Learning):** **COMPLETADA.** Transformación afín a $WGS84$ / EPSG:4326, visor interactivo de 3 regiones ([reports/interactive_map.html](reports/interactive_map.html)) cubriendo **Williamsport, PA (1891)**, **Beaumont, TX (1911 · 63 activos)** y **California LoC (Stockton 1917 · San Jose 1891 · Petaluma 1894 · 28 activos)**, más pipeline de **Active Learning inter-modal** (`src/active_learning.py`) con **90.6% de ahorro en presupuesto de anotación**. Ver [docs/FASE3_MULTICITY_ACTIVE_LEARNING_REPORT.md](docs/FASE3_MULTICITY_ACTIVE_LEARNING_REPORT.md).
 
 ---
 
@@ -46,6 +47,7 @@ flowchart TD
 Para conocer a fondo la metodología, decisiones de diseño y fundamentos para auditorías ambientales:
 * 📄 **[Preprint Académico Oficial (PDF)](reports/Hazard_Scan_NIW_Academic_Preprint.pdf)** — *Paper científico en PDF maquetado para la petición de visa NIW.*
 * 🏛️ **[Guía de Portafolio de Evidencias para el Abogado](docs/NIW_EXHIBIT_PORTFOLIO_GUIDE.md)** — *Estrategia legal y catálogo de exhibits bajo el precedente Matter of Dhanasar.*
+* 🗺️ **[Reporte Multi-Ciudad Costa a Costa & Active Learning (Fase 3)](docs/FASE3_MULTICITY_ACTIVE_LEARNING_REPORT.md)** — *Validación en 3 regiones de EE.UU. (PA · TX · CA) y minería de casos difíciles con 90.6% de ahorro.*
 * [Reporte de Benchmark OCR Histórico (Fase 2)](docs/FASE2_OCR_BENCHMARK_REPORT.md) — *Evaluación empírica de escaneo tri-orientacional y filtrado difuso ASTM (+100% de rendimiento).*
 * [Manuscrito Académico / Preprint NIW (Markdown)](docs/NIW_ACADEMIC_PREPRINT.md) — *Versión textual del artículo científico.*
 * [Reporte de Investigación Técnica (Whitepaper)](docs/TECHNICAL_REPORT.md) — *Documento central de arquitectura, metodología y justificación NIW.*
@@ -147,7 +149,7 @@ source .venv/Scripts/activate  # En Windows: .venv\Scripts\activate
 # 3. Instalar dependencias
 pip install -r requirements.txt
 
-# 4. Correr la suite de pruebas unitarias automatizadas (25 tests)
+# 4. Correr la suite de pruebas unitarias automatizadas (33 tests)
 python -m unittest discover tests -v
 
 # 5. Iniciar la aplicación web interactiva de auditoría
