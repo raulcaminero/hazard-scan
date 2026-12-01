@@ -5,7 +5,7 @@
 * **Author:** Raul Caminero
 * **Project Repository:** [https://github.com/raulcaminero/hazard-scan](https://github.com/raulcaminero/hazard-scan)
 * **Date:** November 2026
-* **Status:** Living Research Document — Baseline 3 (YOLOv11) Execution & Cloud Pipeline
+* **Status:** Edition 2.0 — Production Docker + CI/CD (33/33 Tests), HistoricalMapOCR (+100% Gain), Coast-to-Coast 3-Region Validation (PA · TX · CA) & Cross-Modal Active Learning (90.6% Savings)
 
 ---
 
@@ -148,29 +148,42 @@ The held-out test partition strictly contains map sheets isolated from training 
 
 ### ADR-03: Selection of YOLOv11 Nano
 * **Context**: Earlier literature (e.g., *Detect_MGP*) utilized older Faster R-CNN or YOLOv5 architectures with large memory footprints.
-* **Decision**: Adopted YOLOv11 Nano (`yolo11n`). With only 2.6M parameters and an ONNX export size under 6 MB, it delivers state-of-the-art attention blocks while remaining capable of real-time edge inference on commodity CPUs.
+* **Decision**: Adopted YOLOv11 Nano (`yolo11n`). With only 2.6M parameters and an ONNX export size under 11 MB, it delivers state-of-the-art attention blocks while remaining capable of real-time edge inference on commodity CPUs (~30 ms/crop).
+
+### ADR-04: HistoricalMapOCR (CIELAB CLAHE + Tri-Orientation + Levenshtein Fuzzy Matching)
+* **Context**: Vanilla 0° OCR misses vertical/street-aligned labels and degrades on yellowed archival parchment and 19th-century character confusions (`0IL`, `GAS0LINE`, `TANKR`).
+* **Decision**: Engineered `src/historical_ocr.py` applying CIELAB $L^*$-channel CLAHE, $0^\circ / 90^\circ / 270^\circ$ scanning with exact inverse polygon coordinate mapping, typography normalization, and Levenshtein fuzzy matching grounded in five ASTM E1527-21 hazard categories.
+* **Empirical Outcome**: Doubled confirmed ASTM hazard label discovery on the 22 blind test tiles (**6 → 12 hits; +100.0% relative yield gain**), surfacing `TANNERY`, `BOILER`, `ETHER`, and `GALS`. See [docs/FASE2_OCR_BENCHMARK_REPORT.md](FASE2_OCR_BENCHMARK_REPORT.md).
+
+### ADR-05: Cross-Modal Active Learning for National Scaling
+* **Context**: Manually labeling 500,000+ national Sanborn sheets is economically infeasible and vulnerable to cross-archive domain shift.
+* **Decision**: Implemented `src/active_learning.py` ranking unseen tiles via $A(t) = \min(1.0,\ 0.45 U_{\text{conf}} + 0.40 D_{\text{modal}} + 0.15 N_{\text{dens}})$, exporting top-$K$ tiles into ready-to-import **Label Studio** JSON queues.
+* **Empirical Outcome**: Achieved **90.6% annotation budget savings** across 160 California LoC tiles (15/160 queued) and **66.7% savings** on the low-DPI, fire/water-damaged San Francisco 1905 bound atlas (automatically isolating curved-page domain-shift artifacts at Priority #1).
 
 ---
 
-## 8. Multi-City Cross-Regional Validation (Williamsport, PA vs. Beaumont, TX)
+## 8. Coast-to-Coast Multi-Regional Validation (PA · TX · CA — 97 Georeferenced Assets)
 
-To prove geographic and temporal transferability across different industrial contexts, the model was evaluated on **Beaumont, Texas (1911)**, the epicenter of the early 20th-century American petroleum boom (*Spindletop*, 1901–1911), utilizing archival map sheets digitized by the University of Texas at Austin Map Collection.
+To prove geographic and temporal transferability across three distinct U.S. regions, the platform was evaluated zero-shot across **Williamsport, PA (1891)**, **Beaumont, TX (1911)**, and **California Library of Congress archival sheets (Stockton 1917 · San Jose 1891 · Petaluma 1894)**:
 
-### 8.1 Empirical Results on Beaumont Sheet 33 (1911)
-* **Sheet Dimensions:** $3,400 \times 4,151$ pixels.
-* **Tiling:** 80 sliding-window patches ($512 \times 512$ with 64px overlap).
-* **Scan Latency:** **27.92 seconds** for complete multi-megapixel sheet processing.
-* **Localized Assets:** **63 unique liabilities** after Global Non-Maximum Suppression (62 circular bulk petroleum tanks + 1 corroborating chemical/fuel label).
-* **Significance:** The pipeline successfully transferred zero-shot from 1891 Pennsylvania lumber/light chemical cartography to a 1911 Texas heavy petroleum refining cluster without requiring regional retraining.
+| U.S. Region | City / State | Era | Assets Mapped | Key Forensic Findings |
+| :--- | :--- | :---: | :---: | :--- |
+| **Northeast** | Williamsport, PA | 1891 | **6** *(Sheet 003)* | In-domain test set (`64.9% mAP@50` on tanks) |
+| **Gulf South** | Beaumont, TX | 1911 | **63** *(Sheet 33)* | Spindletop refinery basin: 62 petroleum tanks + 1 chemical label in 27.92 s |
+| **Pacific West** | Stockton, CA | 1917 | **15** *(Plate 82)* | `WESTERN STATES GAS & ELECTRIC CO` (97.2%), `STORAGE` (97.2%) along Mormon Channel |
+| **Pacific West** | San Jose, CA | 1891 | **7** *(Sheet 41)* | Fuzzy recovery of `TANK` from `"TANKR"` + 5 tank houses |
+| **Pacific West** | Petaluma, CA | 1894 | **6** *(Sheet 24)* | 6 localized circular industrial structures |
+| **Total National** | **3 States (5 Cities)** | **1891–1917** | **97 Assets** | Unified 3-Region Interactive GIS Map (`reports/interactive_map.html`) |
+
+See [docs/FASE3_MULTICITY_ACTIVE_LEARNING_REPORT.md](FASE3_MULTICITY_ACTIVE_LEARNING_REPORT.md) for full sheet-level breakdowns.
 
 ---
 
-## 9. Cloud Pipeline & Open-Source Reproducibility
+## 9. Production Engineering, Docker & Multi-OS CI/CD
 
-To ensure zero-cost academic reproducibility, training is containerized into a single-click Google Colab notebook (`notebooks/train_colab.ipynb`):
-1. **Compute**: NVIDIA Tesla T4 GPU (16 GB VRAM) allocated on-demand.
-2. **Epochs**: 50 epochs completed in 2.5 minutes.
-3. **Artifact Generation**: Outputs binary checkpoint weights (`best.pt`) and universal inference runtime weights (`best.onnx`).
+1. **Docker & Compose (`Dockerfile`, `docker-compose.yml`)**: Self-contained `python:3.12-slim-bookworm` container bundling OpenCV, RapidOCR, ONNX Runtime, Tesseract, and Flask with live `/api/health` readiness probes.
+2. **Multi-OS GitHub Actions CI/CD (`.github/workflows/ci.yml`)**: Automated 6-runner matrix (`ubuntu-latest` & `windows-latest` × Python `3.10`, `3.11`, `3.12`) running `flake8` static analysis and **33/33 automated unit tests** (`tests/test_eval_metrics.py`, `tests/test_georeferencer.py`, `tests/test_app.py`, `tests/test_historical_ocr.py`, `tests/test_active_learning.py`).
+3. **Cloud Training Reproducibility (`notebooks/train_colab.ipynb`)**: Single-click NVIDIA Tesla T4 GPU training (50 epochs in 2.52 min) exporting `best.pt` and `best.onnx`.
 
 ---
 
