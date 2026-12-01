@@ -1,0 +1,208 @@
+{
+  "dataset_name": "Sanborn Williamsport 1891 Held-Out Test Set",
+  "total_crops": 22,
+  "baseline_ocr": {
+    "total_hazard_hits": 6,
+    "unique_keywords": 4,
+    "keyword_distribution": {
+      "OIL": 1,
+      "STORAGE": 2,
+      "TANKS": 1,
+      "WATER": 2
+    },
+    "avg_latency_sec": 0.5047
+  },
+  "enhanced_ocr_fase2": {
+    "total_hazard_hits": 12,
+    "unique_keywords": 6,
+    "keyword_distribution": {
+      "BOILER": 1,
+      "STORAGE": 2,
+      "TANNERY": 2,
+      "ETHER": 3,
+      "TANKS": 2,
+      "GALS": 2
+    },
+    "avg_latency_sec": 1.0321
+  },
+  "performance_gain": {
+    "absolute_hit_increase": 6,
+    "relative_yield_increase_pct": 100.0,
+    "latency_multiplier": 2.04
+  },
+  "per_tile_details": [
+    {
+      "tile": "1891-002_t0000.jpg",
+      "baseline_hits": 0,
+      "enhanced_hits": 0,
+      "yield_gain": 0,
+      "enhanced_terms": []
+    },
+    {
+      "tile": "1891-002_t0001.jpg",
+      "baseline_hits": 0,
+      "enhanced_hits": 0,
+      "yield_gain": 0,
+      "enhanced_terms": []
+    },
+    {
+      "tile": "1891-002_t0002.jpg",
+      "baseline_hits": 0,
+      "enhanced_hits": 0,
+      "yield_gain": 0,
+      "enhanced_terms": []
+    },
+    {
+      "tile": "1891-002_t0003.jpg",
+      "baseline_hits": 0,
+      "enhanced_hits": 0,
+      "yield_gain": 0,
+      "enhanced_terms": []
+    },
+    {
+      "tile": "1891-002_t0004.jpg",
+      "baseline_hits": 0,
+      "enhanced_hits": 0,
+      "yield_gain": 0,
+      "enhanced_terms": []
+    },
+    {
+      "tile": "1891-002_t0005.jpg",
+      "baseline_hits": 0,
+      "enhanced_hits": 0,
+      "yield_gain": 0,
+      "enhanced_terms": []
+    },
+    {
+      "tile": "1891-002_t0006.jpg",
+      "baseline_hits": 0,
+      "enhanced_hits": 0,
+      "yield_gain": 0,
+      "enhanced_terms": []
+    },
+    {
+      "tile": "1891-002_t0007.jpg",
+      "baseline_hits": 0,
+      "enhanced_hits": 0,
+      "yield_gain": 0,
+      "enhanced_terms": []
+    },
+    {
+      "tile": "1891-002_t0008.jpg",
+      "baseline_hits": 0,
+      "enhanced_hits": 0,
+      "yield_gain": 0,
+      "enhanced_terms": []
+    },
+    {
+      "tile": "1891-002_t0009.jpg",
+      "baseline_hits": 0,
+      "enhanced_hits": 0,
+      "yield_gain": 0,
+      "enhanced_terms": []
+    },
+    {
+      "tile": "1891-005_t0000.jpg",
+      "baseline_hits": 1,
+      "enhanced_hits": 1,
+      "yield_gain": 0,
+      "enhanced_terms": [
+        "BOILER"
+      ]
+    },
+    {
+      "tile": "1891-005_t0001.jpg",
+      "baseline_hits": 2,
+      "enhanced_hits": 4,
+      "yield_gain": 2,
+      "enhanced_terms": [
+        "STORAGE",
+        "TANNERY",
+        "STORAGE",
+        "ETHER"
+      ]
+    },
+    {
+      "tile": "1891-005_t0002.jpg",
+      "baseline_hits": 1,
+      "enhanced_hits": 1,
+      "yield_gain": 0,
+      "enhanced_terms": [
+        "ETHER"
+      ]
+    },
+    {
+      "tile": "1891-005_t0003.jpg",
+      "baseline_hits": 1,
+      "enhanced_hits": 0,
+      "yield_gain": -1,
+      "enhanced_terms": []
+    },
+    {
+      "tile": "1891-005_t0004.jpg",
+      "baseline_hits": 1,
+      "enhanced_hits": 1,
+      "yield_gain": 0,
+      "enhanced_terms": [
+        "TANNERY"
+      ]
+    },
+    {
+      "tile": "1891-005_t0005.jpg",
+      "baseline_hits": 0,
+      "enhanced_hits": 2,
+      "yield_gain": 2,
+      "enhanced_terms": [
+        "TANKS",
+        "TANKS"
+      ]
+    },
+    {
+      "tile": "1891-005_t0006.jpg",
+      "baseline_hits": 0,
+      "enhanced_hits": 0,
+      "yield_gain": 0,
+      "enhanced_terms": []
+    },
+    {
+      "tile": "1891-005_t0007.jpg",
+      "baseline_hits": 0,
+      "enhanced_hits": 0,
+      "yield_gain": 0,
+      "enhanced_terms": []
+    },
+    {
+      "tile": "1891-005_t0008.jpg",
+      "baseline_hits": 0,
+      "enhanced_hits": 1,
+      "yield_gain": 1,
+      "enhanced_terms": [
+        "GALS"
+      ]
+    },
+    {
+      "tile": "1891-005_t0009.jpg",
+      "baseline_hits": 0,
+      "enhanced_hits": 0,
+      "yield_gain": 0,
+      "enhanced_terms": []
+    },
+    {
+      "tile": "1891-005_t0010.jpg",
+      "baseline_hits": 0,
+      "enhanced_hits": 0,
+      "yield_gain": 0,
+      "enhanced_terms": []
+    },
+    {
+      "tile": "1891-005_t0011.jpg",
+      "baseline_hits": 0,
+      "enhanced_hits": 2,
+      "yield_gain": 2,
+      "enhanced_terms": [
+        "GALS",
+        "ETHER"
+      ]
+    }
+  ]
+}

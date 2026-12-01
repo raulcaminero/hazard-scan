@@ -23,6 +23,7 @@ import numpy as np
 # Add src to path
 sys.path.insert(0, str(Path(__file__).parent))
 from georeferencer import SanbornGeoreferencer
+from historical_ocr import HistoricalMapOCR
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("scan_full_sheet")
@@ -60,13 +61,18 @@ class FullSheetScanner:
         self.nms_iou_threshold = nms_iou_threshold
         self.confidence_threshold = confidence_threshold
 
-        # Initialize OCR engine
+        # Initialize OCR engine (Fase 2 Enhanced Cartographic OCR)
         try:
-            from rapidocr_onnxruntime import RapidOCR
-            self.ocr = RapidOCR()
-            logger.info("RapidOCR initialized successfully.")
+            self.historical_ocr = HistoricalMapOCR(
+                use_clahe=True,
+                multi_orientation=True,
+                confidence_threshold=self.confidence_threshold,
+            )
+            self.ocr = self.historical_ocr.ocr
+            logger.info("HistoricalMapOCR engine initialized successfully.")
         except Exception as e:
-            logger.warning("RapidOCR initialization failed (%s); OCR disabled.", e)
+            logger.warning("HistoricalMapOCR initialization failed (%s); OCR disabled.", e)
+            self.historical_ocr = None
             self.ocr = None
 
     def slice_tiles(self, img_h: int, img_w: int) -> List[Tuple[int, int, int, int]]:
@@ -121,22 +127,21 @@ class FullSheetScanner:
 
                 ocr_label = ""
                 matched_keyword = ""
-                if self.ocr and sub_crop.size > 0:
-                    try:
-                        ocr_res, _ = self.ocr(sub_crop)
-                        if ocr_res:
-                            for item in ocr_res:
-                                text = str(item[1]).strip().upper()
-                                for pat in HAZARD_LEXICON:
-                                    if re.search(pat, text):
-                                        ocr_label = text
-                                        matched_keyword = pat.replace(r"\b", "")
-                                        break
-                    except Exception:
-                        pass
+                hazard_cat = ""
+                if self.historical_ocr and sub_crop.size > 0:
+                    tank_texts = self.historical_ocr.scan_patch(sub_crop, try_rotations=True)
+                    if tank_texts:
+                        top = tank_texts[0]
+                        ocr_label = top["raw_ocr_text"]
+                        matched_keyword = top["matched_keyword"]
+                        hazard_cat = top["category"]
 
-                conf = 0.85 if matched_keyword else 0.65
-                hazard_note = f"Tank verified with text: '{ocr_label}'" if ocr_label else "Circular tank structure"
+                conf = 0.88 if matched_keyword else 0.65
+                hazard_note = (
+                    f"Tank verified with historical text: '{ocr_label}' [Keyword: {matched_keyword}]"
+                    if ocr_label
+                    else "Circular tank structure"
+                )
 
                 detections.append(
                     {
@@ -145,41 +150,32 @@ class FullSheetScanner:
                         "confidence": conf,
                         "ocr_text": ocr_label,
                         "hazard_keyword": matched_keyword,
+                        "category": hazard_cat or "storage_infrastructure",
                         "description": hazard_note,
                     }
                 )
 
         # 2. Standalone OCR for isolated hazard text labels
-        if self.ocr:
+        if self.historical_ocr:
             try:
-                ocr_res, _ = self.ocr(tile_img)
-                if ocr_res:
-                    for item in ocr_res:
-                        poly, text, conf_score = item[0], str(item[1]).strip().upper(), float(item[2])
-                        for pat in HAZARD_LEXICON:
-                            if re.search(pat, text):
-                                xs = [pt[0] for pt in poly]
-                                ys = [pt[1] for pt in poly]
-                                lx = min(xs)
-                                ly = min(ys)
-                                lw = max(xs) - lx
-                                lh = max(ys) - ly
-
-                                sheet_lx = tile_x1 + int(lx)
-                                sheet_ly = tile_y1 + int(ly)
-                                detections.append(
-                                    {
-                                        "bbox": [sheet_lx, sheet_ly, int(lw), int(lh)],
-                                        "class_name": "rotulo_tanque",
-                                        "confidence": round(conf_score, 3),
-                                        "ocr_text": text,
-                                        "hazard_keyword": pat.replace(r"\b", ""),
-                                        "description": f"Historical hazard label: '{text}'",
-                                    }
-                                )
-                                break
-            except Exception:
-                pass
+                label_dets = self.historical_ocr.scan_patch(tile_img, try_rotations=True)
+                for ldet in label_dets:
+                    lx, ly, lw, lh = ldet["bbox"]
+                    sheet_lx = tile_x1 + lx
+                    sheet_ly = tile_y1 + ly
+                    detections.append(
+                        {
+                            "bbox": [sheet_lx, sheet_ly, lw, lh],
+                            "class_name": "rotulo_tanque",
+                            "confidence": ldet["confidence"],
+                            "ocr_text": ldet["raw_ocr_text"],
+                            "hazard_keyword": ldet["matched_keyword"],
+                            "category": ldet["category"],
+                            "description": f"Historical hazard label ({ldet['category'].replace('_', ' ')}): '{ldet['raw_ocr_text']}'",
+                        }
+                    )
+            except Exception as e:
+                logger.debug("Tile OCR extraction error: %s", e)
 
         return detections
 

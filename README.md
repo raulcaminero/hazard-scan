@@ -8,9 +8,10 @@
 [![Phase 0: Passed](https://img.shields.io/badge/Fase%200%20(Spike)-Passed%20(14%20Hits)-brightgreen)](docs/fase0_spike_report.md)
 [![Phase 1: Dataset](https://img.shields.io/badge/Fase%201%20(Data)-209%20Tiles%20Tiled%20%26%20Labeled-blue)](docs/guia_etiquetado.md)
 [![Phase 2: YOLOv11](https://img.shields.io/badge/Fase%202%20(YOLOv11)-mAP%4050%2064.9%25%20(Tanks)-brightgreen)](docs/TECHNICAL_REPORT.md)
+[![Phase 2: OCR Refinement](https://img.shields.io/badge/Fase%202%20(OCR)-%2B100%25%20Yield%20Gain-brightgreen)](docs/FASE2_OCR_BENCHMARK_REPORT.md)
 [![Phase 3: Georeferencing](https://img.shields.io/badge/Fase%203%20(GIS)-Completed%20(PA%20%26%20TX)-brightgreen)](src/georeferencer.py)
 [![Web Dashboard](https://img.shields.io/badge/Web%20App-Flask%20%26%20Leaflet-emerald)](src/app.py)
-[![Tests: 15 Passed](https://img.shields.io/badge/Tests-15%2F15%20Passing-brightgreen)](tests/)
+[![Tests: 25 Passed](https://img.shields.io/badge/Tests-25%2F25%20Passing-brightgreen)](tests/)
 [![Python 3.10 | 3.11 | 3.12](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -45,6 +46,7 @@ flowchart TD
 Para conocer a fondo la metodología, decisiones de diseño y fundamentos para auditorías ambientales:
 * 📄 **[Preprint Académico Oficial (PDF)](reports/Hazard_Scan_NIW_Academic_Preprint.pdf)** — *Paper científico en PDF maquetado para la petición de visa NIW.*
 * 🏛️ **[Guía de Portafolio de Evidencias para el Abogado](docs/NIW_EXHIBIT_PORTFOLIO_GUIDE.md)** — *Estrategia legal y catálogo de exhibits bajo el precedente Matter of Dhanasar.*
+* [Reporte de Benchmark OCR Histórico (Fase 2)](docs/FASE2_OCR_BENCHMARK_REPORT.md) — *Evaluación empírica de escaneo tri-orientacional y filtrado difuso ASTM (+100% de rendimiento).*
 * [Manuscrito Académico / Preprint NIW (Markdown)](docs/NIW_ACADEMIC_PREPRINT.md) — *Versión textual del artículo científico.*
 * [Reporte de Investigación Técnica (Whitepaper)](docs/TECHNICAL_REPORT.md) — *Documento central de arquitectura, metodología y justificación NIW.*
 * [Informe de Resultados Fase 0 (Spike)](docs/fase0_spike_report.md) — *Pruebas de viabilidad empírica con 20 hojas históricas.*
@@ -145,7 +147,7 @@ source .venv/Scripts/activate  # En Windows: .venv\Scripts\activate
 # 3. Instalar dependencias
 pip install -r requirements.txt
 
-# 4. Correr la suite de pruebas unitarias automatizadas (15 tests)
+# 4. Correr la suite de pruebas unitarias automatizadas (25 tests)
 python -m unittest discover tests -v
 
 # 5. Iniciar la aplicación web interactiva de auditoría
