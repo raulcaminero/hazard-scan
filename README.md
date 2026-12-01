@@ -12,7 +12,7 @@
 [![Phase 3: Coast-to-Coast GIS](https://img.shields.io/badge/Fase%203%20(GIS)-PA%20%C2%B7%20TX%20%C2%B7%20CA%20(97%20Assets)-brightgreen)](docs/FASE3_MULTICITY_ACTIVE_LEARNING_REPORT.md)
 [![Active Learning](https://img.shields.io/badge/Active%20Learning-90.6%25%20Budget%20Savings-blueviolet)](src/active_learning.py)
 [![Web Dashboard](https://img.shields.io/badge/Web%20App-Flask%20%26%20Leaflet-emerald)](src/app.py)
-[![Tests: 33 Passed](https://img.shields.io/badge/Tests-33%2F33%20Passing-brightgreen)](tests/)
+[![Tests: 34 Passed](https://img.shields.io/badge/Tests-34%2F34%20Passing-brightgreen)](tests/)
 [![Python 3.10 | 3.11 | 3.12](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -55,6 +55,7 @@ Para conocer a fondo la metodología, decisiones de diseño y fundamentos para a
 * [Guía Formal de Etiquetado](docs/guia_etiquetado.md) — *Estándar de anotación para `tanque_circular` y `rotulo_tanque`.*
 * [Protocolo de Evaluación y Métricas](docs/protocolo_evaluacion_metricas.md) — *Definición matemática de $IoU$, $mAP@50$ y umbrales de aceptación ($F_1 \ge 0.70$).*
 * [Guía de Configuración de Label Studio](docs/label_studio_setup.md) — *Instrucciones para inspección y refinamiento visual.*
+* 🚀 **[Guía de Despliegue Cloud (Ready-to-Deploy)](docs/DEPLOYMENT_GUIDE.md)** — *Instrucciones en 1 clic para GitHub Pages, Render y Hugging Face Spaces cuando decidas publicarlo.*
 
 ---
 

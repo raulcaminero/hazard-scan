@@ -1,0 +1,20 @@
+# Render Blueprint for Hazard-Scan v2.0 (Docker Web Service)
+# Ready to deploy whenever you connect this repository on https://dashboard.render.com/blueprints
+# autoDeploy is set to false so pushes do not trigger deployments until you choose to enable it.
+
+services:
+  - type: web
+    name: hazard-scan-web
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: oregon
+    autoDeploy: false
+    healthCheckPath: /api/health
+    envVars:
+      - key: HAZARD_SCAN_HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "10000"
+      - key: PYTHONUNBUFFERED
+        value: "1"

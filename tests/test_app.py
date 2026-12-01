@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
-from app import app
+from app import app, resolve_bind_config
 
 
 class TestWebApp(unittest.TestCase):
@@ -44,6 +44,18 @@ class TestWebApp(unittest.TestCase):
         self.assertEqual(data["status"], "healthy")
         self.assertEqual(data["service"], "hazard-scan-web")
         self.assertIn("version", data)
+
+    def test_resolve_bind_config_cloud_and_local(self):
+        # Local default
+        self.assertEqual(resolve_bind_config({}), ("127.0.0.1", 5000))
+        # Cloud PaaS (Render / HF Spaces)
+        self.assertEqual(resolve_bind_config({"PORT": "7860"}), ("0.0.0.0", 7860))
+        self.assertEqual(resolve_bind_config({"PORT": "10000"}), ("0.0.0.0", 10000))
+        # Explicit host override
+        self.assertEqual(
+            resolve_bind_config({"HAZARD_SCAN_HOST": "0.0.0.0", "HAZARD_SCAN_PORT": "8080"}),
+            ("0.0.0.0", 8080),
+        )
 
 
 if __name__ == "__main__":

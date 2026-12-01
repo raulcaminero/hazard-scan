@@ -1,0 +1,45 @@
+name: Deploy Static Showcase to GitHub Pages (Manual Trigger)
+
+# Manual trigger only so nothing deploys live until you decide to run it.
+# To publish: Settings -> Pages -> Source: "GitHub Actions", then click "Run workflow" here.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build_and_deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Assemble Static Showcase Bundle
+        run: |
+          mkdir -p _site
+          cp site/index.html _site/index.html
+          cp reports/interactive_map.html _site/interactive_map.html
+          cp reports/Hazard_Scan_Academic_Preprint.html _site/Hazard_Scan_Academic_Preprint.html
+          cp reports/Hazard_Scan_NIW_Academic_Preprint.pdf _site/Hazard_Scan_NIW_Academic_Preprint.pdf
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

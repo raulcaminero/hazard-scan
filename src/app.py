@@ -226,12 +226,12 @@ def scan_map():
 
 @app.route("/api/health", methods=["GET"])
 def health_check():
-    """Healthcheck endpoint for Docker containers and monitoring probes."""
+    """Healthcheck endpoint for Docker containers and cloud monitoring probes."""
     return jsonify(
         {
             "status": "healthy",
             "service": "hazard-scan-web",
-            "version": "1.0.0",
+            "version": "2.0.0",
             "timestamp": time.time(),
         }
     )
@@ -243,9 +243,18 @@ def serve_output(filename: str):
     return send_from_directory(str(OUTPUTS_DIR), filename)
 
 
-if __name__ == "__main__":
+def resolve_bind_config(environ: Dict[str, str] | None = None) -> tuple[str, int]:
+    """Resolve host and port honoring cloud PaaS PORT (Render / HF Spaces) and local defaults."""
     import os
-    host = os.environ.get("HAZARD_SCAN_HOST", "127.0.0.1")
-    port = int(os.environ.get("HAZARD_SCAN_PORT", "5000"))
+    env = os.environ if environ is None else environ
+    cloud_port = env.get("PORT")
+    port = int(cloud_port or env.get("HAZARD_SCAN_PORT", "5000"))
+    default_host = "0.0.0.0" if cloud_port else "127.0.0.1"
+    host = env.get("HAZARD_SCAN_HOST", default_host)
+    return host, port
+
+
+if __name__ == "__main__":
+    host, port = resolve_bind_config()
     logger.info("Starting Hazard-Scan Web Platform on http://%s:%d", host, port)
     app.run(host=host, port=port, debug=False)
